@@ -38,14 +38,14 @@ python src/main.py
 | Member | Owns |
 |---|---|
 | Youssef Hassan | `timetable.py`, `memetic_algorithm.py`, `hill_climbing.py` |
-| Zeina Alaaeldin | `genetic_algorithm.py` |
-| Zainab Sabit | datasets in `data/`, ITC-2007 parser |
+| Zeina Alaaeldin | `genetic_algorithm.py`: main GA loop, tournament selection, uniform crossover, elitism |
+| Zainab Sabit | `genetic_algorithm.py`: random initial population, mutation, GA parameter tuning; datasets in `data/`, ITC-2007 parser |
 | Lian Mohammed | `gui.py` |
 | Mohammed Ashraf | `experiments.py` |
 
 ## Team workflow
 
-- Work on the files you own, so we don't get merge conflicts.
+- Work on the files (or functions) you own, so we don't get merge conflicts. Zeina and Zainab share `genetic_algorithm.py`: each edits only her own functions and pulls often.
 - Pull before you start: `git pull`
 - Commit small, clear changes with your own Git account. Commit history counts as evidence of each member's contribution.
 - Push when done: `git push`
