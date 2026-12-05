@@ -40,8 +40,8 @@ python src/main.py
 | Youssef Hassan | `timetable.py`, `memetic_algorithm.py`, `hill_climbing.py` |
 | Zeina Alaaeldin | `genetic_algorithm.py`: main GA loop, tournament selection, uniform crossover, elitism |
 | Zainab Sabit | `genetic_algorithm.py`: random initial population, mutation, GA parameter tuning; datasets in `data/`, ITC-2007 parser |
-| Lian Mohammed | `gui.py` |
-| Mohammed Ashraf | `experiments.py` |
+| Lian Mohammed | `experiments.py` |
+| Mohammed Ashraf | `gui.py` |
 
 ## Team workflow
 
