@@ -29,12 +29,6 @@ pip install -r requirements.txt
 python src/main.py
 ```
 
-## Deadline
-
-Final submission: **Wednesday 9 December 2026, 11:59 PM**.
-Submit `G[Group]_P12_Implementation.zip` and `G[Group]_P12_Phase2_Report.pdf`.
-The ZIP also needs `UserManual.pdf`.
-
 ## Team workflow
 
 - Pull before you start: `git pull`
