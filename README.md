@@ -1,4 +1,4 @@
-# Faculty Timetabling – AI Phase 2 (Project 12)
+# Faculty Timetable Scheduling using GA and MA
 
 26CSCI05I Logic & Artificial Intelligence, Fall 2026 – British University in Egypt.
 
