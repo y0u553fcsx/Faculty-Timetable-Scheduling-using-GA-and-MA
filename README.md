@@ -11,12 +11,16 @@ the team (no ready-made evolutionary libraries).
 ```
 src/
   main.py               entry point (starts the GUI)
-  timetable.py          problem model: courses, rooms, slots, clash/fitness checks
+  timetable.py          problem model: classes, rooms, slots, penalty
   genetic_algorithm.py  GA
   memetic_algorithm.py  MA (GA + local search)
+  hill_climbing.py      hill climbing (local search inside the MA and on its own)
+  experiments.py        batch runs, statistics and plots
   gui.py                Tkinter GUI
 data/
-  sample_instance.json  small test instance
+  small_faculty.json    small test instance
+  medium_faculty.json   medium test instance
+  itc2007/              ITC-2007 Track 3 benchmark files
 requirements.txt
 ```
 
@@ -29,8 +33,19 @@ pip install -r requirements.txt
 python src/main.py
 ```
 
+## Team
+
+| Member | Owns |
+|---|---|
+| Youssef Hassan | `timetable.py`, `memetic_algorithm.py`, `hill_climbing.py` |
+| Zeina Alaaeldin | `genetic_algorithm.py` |
+| Zainab Sabit | datasets in `data/`, ITC-2007 parser |
+| Lian Mohammed | `gui.py` |
+| Mohammed Ashraf | `experiments.py` |
+
 ## Team workflow
 
+- Work on the files you own, so we don't get merge conflicts.
 - Pull before you start: `git pull`
 - Commit small, clear changes with your own Git account. Commit history counts as evidence of each member's contribution.
 - Push when done: `git push`

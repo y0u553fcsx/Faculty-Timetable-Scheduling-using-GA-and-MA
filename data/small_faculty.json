@@ -1,0 +1,340 @@
+{
+  "name": "small_faculty",
+  "description": "Generated test instance: 26 classes, 4 rooms, 20 weekly slots.",
+  "days": [
+    "Sun",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu"
+  ],
+  "slots_per_day": 4,
+  "rooms": [
+    {
+      "id": "H1",
+      "capacity": 60,
+      "type": "lecture"
+    },
+    {
+      "id": "R101",
+      "capacity": 40,
+      "type": "lecture"
+    },
+    {
+      "id": "R102",
+      "capacity": 40,
+      "type": "lecture"
+    },
+    {
+      "id": "LAB1",
+      "capacity": 60,
+      "type": "lab"
+    }
+  ],
+  "lecturers": [
+    {
+      "id": "L1",
+      "name": "Dr. Lecturer 1",
+      "unavailable": [
+        [
+          3,
+          3
+        ]
+      ],
+      "preferred": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "L2",
+      "name": "Dr. Lecturer 2",
+      "unavailable": [
+        [
+          3,
+          3
+        ]
+      ],
+      "preferred": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "L3",
+      "name": "Dr. Lecturer 3",
+      "unavailable": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "preferred": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "L4",
+      "name": "Dr. Lecturer 4",
+      "unavailable": [
+        [
+          0,
+          0
+        ]
+      ],
+      "preferred": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "L5",
+      "name": "Dr. Lecturer 5",
+      "unavailable": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "preferred": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "L6",
+      "name": "Dr. Lecturer 6",
+      "unavailable": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "preferred": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "Y1A",
+      "size": 30
+    },
+    {
+      "id": "Y2A",
+      "size": 50
+    },
+    {
+      "id": "Y3A",
+      "size": 25
+    },
+    {
+      "id": "Y4A",
+      "size": 35
+    }
+  ],
+  "courses": [
+    {
+      "id": "C01",
+      "name": "Software Engineering (Y1A)",
+      "type": "lab",
+      "lecturer": "L4",
+      "group": "Y1A",
+      "sessions": 1
+    },
+    {
+      "id": "C02",
+      "name": "Calculus (Y1A)",
+      "type": "lecture",
+      "lecturer": "L1",
+      "group": "Y1A",
+      "sessions": 2
+    },
+    {
+      "id": "C03",
+      "name": "Artificial Intelligence (Y1A)",
+      "type": "lab",
+      "lecturer": "L5",
+      "group": "Y1A",
+      "sessions": 1
+    },
+    {
+      "id": "C04",
+      "name": "Software Engineering (Y1A)",
+      "type": "lecture",
+      "lecturer": "L2",
+      "group": "Y1A",
+      "sessions": 2
+    },
+    {
+      "id": "C05",
+      "name": "Algorithms (Y2A)",
+      "type": "lab",
+      "lecturer": "L6",
+      "group": "Y2A",
+      "sessions": 1
+    },
+    {
+      "id": "C06",
+      "name": "Data Structures (Y2A)",
+      "type": "lab",
+      "lecturer": "L3",
+      "group": "Y2A",
+      "sessions": 1
+    },
+    {
+      "id": "C07",
+      "name": "Programming (Y2A)",
+      "type": "lecture",
+      "lecturer": "L4",
+      "group": "Y2A",
+      "sessions": 2
+    },
+    {
+      "id": "C08",
+      "name": "Machine Learning (Y2A)",
+      "type": "lecture",
+      "lecturer": "L5",
+      "group": "Y2A",
+      "sessions": 2
+    },
+    {
+      "id": "C09",
+      "name": "Security (Y3A)",
+      "type": "lecture",
+      "lecturer": "L3",
+      "group": "Y3A",
+      "sessions": 2
+    },
+    {
+      "id": "C10",
+      "name": "Artificial Intelligence (Y3A)",
+      "type": "lecture",
+      "lecturer": "L6",
+      "group": "Y3A",
+      "sessions": 2
+    },
+    {
+      "id": "C11",
+      "name": "Linear Algebra (Y3A)",
+      "type": "lecture",
+      "lecturer": "L2",
+      "group": "Y3A",
+      "sessions": 2
+    },
+    {
+      "id": "C12",
+      "name": "Discrete Maths (Y3A)",
+      "type": "lab",
+      "lecturer": "L1",
+      "group": "Y3A",
+      "sessions": 1
+    },
+    {
+      "id": "C13",
+      "name": "Discrete Maths (Y4A)",
+      "type": "lab",
+      "lecturer": "L4",
+      "group": "Y4A",
+      "sessions": 1
+    },
+    {
+      "id": "C14",
+      "name": "Discrete Maths (Y4A)",
+      "type": "lecture",
+      "lecturer": "L5",
+      "group": "Y4A",
+      "sessions": 2
+    },
+    {
+      "id": "C15",
+      "name": "Artificial Intelligence (Y4A)",
+      "type": "lecture",
+      "lecturer": "L1",
+      "group": "Y4A",
+      "sessions": 2
+    },
+    {
+      "id": "C16",
+      "name": "Software Engineering (Y4A)",
+      "type": "lecture",
+      "lecturer": "L6",
+      "group": "Y4A",
+      "sessions": 2
+    }
+  ]
+}
