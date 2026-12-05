@@ -12,6 +12,6 @@ Fields:
 - `rooms`: `id`, `capacity`, `type` (`lecture` or `lab`)
 - `lecturers`: `id`, `name`, `unavailable` slots (hard), `preferred` slots (soft)
 - `groups`: `id`, `size` (number of students)
-- `courses`: `id`, `name`, `type`, `lecturer`, `group`, `sessions` (classes per week)
+- `courses`: `id`, `name`, `type`, `lecturer`, `groups` (list; a course can be shared by several groups, as in ITC-2007 curricula), `sessions` (classes per week)
 
 Each session of a course is one class to place in a (slot, room).
