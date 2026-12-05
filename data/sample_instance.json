@@ -1,0 +1,16 @@
+{
+  "days": ["Sun", "Mon", "Tue", "Wed", "Thu"],
+  "slots_per_day": 4,
+  "rooms": [
+    {"name": "R101", "capacity": 40},
+    {"name": "R102", "capacity": 60},
+    {"name": "Lab1", "capacity": 30}
+  ],
+  "courses": [
+    {"name": "AI Lecture", "lecturer": "Dr. A", "group": "CS3", "size": 55, "sessions": 2},
+    {"name": "AI Lab", "lecturer": "TA B", "group": "CS3", "size": 28, "sessions": 1},
+    {"name": "Databases", "lecturer": "Dr. C", "group": "CS3", "size": 55, "sessions": 2},
+    {"name": "Networks", "lecturer": "Dr. A", "group": "CS2", "size": 38, "sessions": 2},
+    {"name": "Maths", "lecturer": "Dr. D", "group": "CS2", "size": 38, "sessions": 2}
+  ]
+}
