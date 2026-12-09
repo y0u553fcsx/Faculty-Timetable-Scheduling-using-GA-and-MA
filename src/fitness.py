@@ -6,9 +6,7 @@ import math
 HARD_WEIGHT = 100
 
 
-# ---------------------------------------------------------
 # FITNESS EVALUATION
-# ---------------------------------------------------------
 
 def evaluate(inst, tt):
     """
@@ -37,9 +35,7 @@ def evaluate(inst, tt):
 
     cap_soft = inst.get("capacity_soft", False)
 
-    # -----------------------------------------------------
     # VALIDATION
-    # -----------------------------------------------------
 
     if len(tt) != len(events):
         raise ValueError(
@@ -68,9 +64,7 @@ def evaluate(inst, tt):
         if not isinstance(room, int) or not 0 <= room < len(rooms):
             raise ValueError(f"Invalid room {room} for event {e}.")
 
-    # -----------------------------------------------------
     # TRACK SCHEDULED EVENTS
-    # -----------------------------------------------------
 
     hard = 0
     soft = 0
@@ -97,9 +91,7 @@ def evaluate(inst, tt):
     # Faculty group periods.
     faculty_group_slots = defaultdict(set)
 
-    # -----------------------------------------------------
     # CHECK EACH EVENT
-    # -----------------------------------------------------
 
     for e, (slot, room) in enumerate(tt):
 
@@ -130,23 +122,17 @@ def evaluate(inst, tt):
         course_days[course_id].add(day)
         course_rooms[course_id].add(room)
 
-        # -------------------------------------------------
         # HARD: ROOM CONSTRAINTS
-        # -------------------------------------------------
 
         if room not in ev["rooms_ok"]:
             hard += 1
 
-        # -------------------------------------------------
         # HARD: UNAVAILABILITY
-        # -------------------------------------------------
 
         if slot in ev["unavail"]:
             hard += 1
 
-        # -------------------------------------------------
         # CAPACITY
-        # -------------------------------------------------
 
         overflow = max(0, students - rooms[room]["capacity"])
 
@@ -168,9 +154,7 @@ def evaluate(inst, tt):
                 if slot not in ev["preferred"]:
                     soft += 1
 
-    # -----------------------------------------------------
     # HARD: ROOM OCCUPANCY
-    # -----------------------------------------------------
 
     for assigned_events in room_occupancy.values():
 
@@ -179,9 +163,7 @@ def evaluate(inst, tt):
             # Count every conflicting pair.
             hard += len(assigned_events) * (len(assigned_events) - 1) // 2
 
-    # -----------------------------------------------------
     # HARD: TEACHER AND CURRICULUM CONFLICTS
-    # -----------------------------------------------------
 
     # Count each conflicting pair only once, even if
     # the events share both a teacher and a curriculum.
@@ -204,15 +186,11 @@ def evaluate(inst, tt):
 
     hard += len(conflicting_pairs)
 
-    # -----------------------------------------------------
     # ITC-2007 SOFT CONSTRAINTS
-    # -----------------------------------------------------
 
     if cap_soft:
 
-        # -------------------------------------------------
         # 1. MINIMUM WORKING DAYS
-        # -------------------------------------------------
 
         courses = {
             course["id"]: course
@@ -229,9 +207,7 @@ def evaluate(inst, tt):
 
             soft += missing_days
 
-        # -------------------------------------------------
         # 2. CURRICULUM COMPACTNESS
-        # -------------------------------------------------
 
         for group, slots in group_periods.items():
 
@@ -258,9 +234,7 @@ def evaluate(inst, tt):
                     if not has_previous and not has_next:
                         soft += 1
 
-        # -------------------------------------------------
         # 3. ROOM STABILITY
-        # -------------------------------------------------
 
         for used_rooms in course_rooms.values():
 
@@ -269,9 +243,7 @@ def evaluate(inst, tt):
 
             soft += max(0, len(used_rooms) - 1)
 
-    # -----------------------------------------------------
     # FACULTY-SPECIFIC SOFT CONSTRAINTS
-    # -----------------------------------------------------
 
     else:
 
@@ -306,9 +278,7 @@ def evaluate(inst, tt):
     return hard, soft
 
 
-# ---------------------------------------------------------
 # PENALTY
-# ---------------------------------------------------------
 
 def penalty(hard, soft):
     """
@@ -320,9 +290,7 @@ def penalty(hard, soft):
     return HARD_WEIGHT * hard + soft
 
 
-# ---------------------------------------------------------
 # TOTAL PENALTY
-# ---------------------------------------------------------
 
 def total_penalty(inst, tt):
     """Return the total weighted penalty of a timetable."""
