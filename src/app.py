@@ -5,43 +5,46 @@ see the timetable and compare all the runs you made.
 """
 
 import os
+import sys
 import time
 
 import pandas as pd
 import streamlit as st
 
-from timetable import load_instance
-from hill_climbing import hill_climbing
-# from genetic_algorithm import genetic_algorithm
-# from memetic_algorithm import memetic_algorithm
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the project folder
+sys.path.insert(0, ROOT)  # so "from src.xxx import" works
 DATA = os.path.join(ROOT, "data")
 
-# the algorithms you can pick (remove the # when GA and MA are ready)
+from src.data_loader import load_instance
+from src.hill_climbing import hill_climbing
+from src.genetic_algorithm import genetic_algorithm
+from src.memetic_algorithm import memetic_algorithm
+
+# the algorithms you can pick
 ALGORITHMS = {
     "Hill Climbing": hill_climbing,
-    # "Genetic Algorithm": genetic_algorithm,
-    # "Memetic Algorithm": memetic_algorithm,
+    "Genetic Algorithm": genetic_algorithm,
+    "Memetic Algorithm": memetic_algorithm,
 }
 
 
 def timetable_table(timetable, inst):
     """Make a table with one row per time slot and one column per room."""
     rows = []
-    for day in inst["days"]:
+    for day in range(inst["days"]):
         for period in range(inst["slots_per_day"]):
-            row = {"Time": day + " P" + str(period + 1)}
+            row = {"Time": "Day " + str(day + 1) + " P" + str(period + 1)}
             for r in inst["rooms"]:
                 row[r["id"]] = ""
             rows.append(row)
     for i in range(len(timetable)):
         slot, room = timetable[i]
-        c = inst["classes"][i]
-        cell = rows[slot][inst["rooms"][room]["id"]]
+        ev = inst["events"][i]
+        room_id = inst["rooms"][room]["id"]
+        cell = rows[slot][room_id]
         if cell != "":
             cell += " + "  # two classes in one room at the same time (a clash)
-        rows[slot][inst["rooms"][room]["id"]] = cell + c["id"] + " " + c["lecturer"] + " (" + ", ".join(c["groups"]) + ")"
+        rows[slot][room_id] = cell + ev["course"] + " " + ev["teacher"] + " (" + ", ".join(ev["groups"]) + ")"
     return pd.DataFrame(rows)
 
 
@@ -53,10 +56,11 @@ if "runs" not in st.session_state:
 
 # ---- the parameters ----
 st.sidebar.header("Parameters")
+# our own datasets and the ITC-2007 benchmark files
 files = sorted(f for f in os.listdir(DATA) if f.endswith(".json"))
+files += sorted("itc2007/" + f for f in os.listdir(os.path.join(DATA, "itc2007")) if f.endswith(".xml"))
 dataset = st.sidebar.selectbox("Dataset", files)
 algorithm = st.sidebar.selectbox("Algorithm", list(ALGORITHMS))
-st.sidebar.caption("Genetic and Memetic Algorithm will be added when they are ready.")
 time_limit = st.sidebar.number_input("Time limit (seconds)", min_value=1, max_value=600, value=10)
 seed = st.sidebar.number_input("Seed (same seed = same run)", min_value=0, value=1)
 run = st.sidebar.button("Run", type="primary")
@@ -72,10 +76,10 @@ if run:
     bar = st.progress(0.0, text="Starting...")
     start = time.time()
 
-    def on_progress(tries, total):
-        """Called by the algorithm every 1000 tries: update the progress bar."""
+    def on_progress(step, total):
+        """Called by the algorithm after every step: update the progress bar."""
         done = min((time.time() - start) / time_limit, 1.0)
-        bar.progress(done, text=str(tries) + " tries, penalty " + str(total))
+        bar.progress(done, text="Best penalty so far: " + str(total))
 
     timetable, stats = ALGORITHMS[algorithm](inst, time_limit=time_limit, on_progress=on_progress, seed=seed)
     bar.progress(1.0, text="Done")
@@ -115,9 +119,10 @@ st.subheader("Timetable")
 table = timetable_table(timetable, inst)
 st.dataframe(table, hide_index=True, width="stretch")
 st.download_button("Download timetable (CSV)", table.to_csv(index=False),
-        file_name="timetable_" + algorithm.replace(" ", "_") + "_" + dataset.replace(".json", "") + ".csv")
+        file_name="timetable_" + algorithm.replace(" ", "_") + "_" + os.path.basename(dataset).split(".")[0] + ".csv")
 
-st.subheader("Penalty while running (one point every 1000 tries)")
+st.subheader("Best penalty while running")
+st.caption("Hill climbing: one point every 1000 tries. GA and MA: one point every generation.")
 st.line_chart(stats["history"])
 
 # ---- compare all runs ----

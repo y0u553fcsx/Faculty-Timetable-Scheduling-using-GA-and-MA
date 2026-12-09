@@ -6,21 +6,25 @@ hill_climbing runs the same local search on its own, as a third method.
 
 import random
 import time
-from timetable import penalty, random_move, random_timetable
+from src.fitness import evaluate
+from src.genetic_algorithm import Individual, mutate, random_timetable
 
 
-def local_search(timetable, inst, tries):
-    """Try `tries` small random moves and keep each one that is not worse."""
-    score = penalty(timetable, inst)[0]
+def score(inst, tt):
+    """Wrap a timetable in an Individual, which holds its hard, soft and penalty."""
+    hard, soft = evaluate(inst, tt)
+    return Individual(tt, hard, soft)
+
+
+def local_search(inst, ind, rng, tries):
+    """Try `tries` small random changes and keep each one that is not worse."""
     for k in range(tries):
-        new = random_move(timetable, inst)
-        new_score = penalty(new, inst)[0]
-        if new_score <= score:
-            timetable = new
-            score = new_score
-        if score == 0:
+        if ind.penalty == 0:
             break
-    return timetable
+        new = score(inst, mutate(inst, ind.tt, rng))
+        if new.penalty <= ind.penalty:
+            ind = new
+    return ind
 
 
 def hill_climbing(inst, time_limit=60, on_progress=None, seed=None):
@@ -28,32 +32,30 @@ def hill_climbing(inst, time_limit=60, on_progress=None, seed=None):
 
     Returns (best timetable, stats).
     """
-    random.seed(seed)  # same seed = same run
+    rng = random.Random(seed)  # same seed = same run
     start = time.time()
-    timetable = random_timetable(inst)
-    total, hard, soft = penalty(timetable, inst)
+    best = score(inst, random_timetable(inst, rng))
     tries = 0
     clash_free_time = None
-    history = [total]  # penalty after every 1000 tries, for the plot
+    history = [best.penalty]  # penalty after every 1000 tries, for the plot
 
-    while total > 0 and time.time() - start < time_limit:
-        timetable = local_search(timetable, inst, 1000)
+    while best.penalty > 0 and time.time() - start < time_limit:
+        best = local_search(inst, best, rng, 1000)
         tries += 1000
-        total, hard, soft = penalty(timetable, inst)
-        history.append(total)
+        history.append(best.penalty)
 
-        if hard == 0 and clash_free_time is None:
+        if best.hard == 0 and clash_free_time is None:
             clash_free_time = time.time() - start
         if on_progress is not None:
-            on_progress(tries, total)
+            on_progress(tries, best.penalty)
 
     stats = {
-        "penalty": total,
-        "hard": hard,
-        "soft": soft,
+        "penalty": best.penalty,
+        "hard": best.hard,
+        "soft": best.soft,
         "tries": tries,
         "time": time.time() - start,
         "clash_free_time": clash_free_time,
         "history": history,
     }
-    return timetable, stats
+    return best.tt, stats

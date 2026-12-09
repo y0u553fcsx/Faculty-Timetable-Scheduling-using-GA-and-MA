@@ -10,6 +10,7 @@ import csv
 import os
 import platform
 import statistics
+import sys
 import time
 import tracemalloc
 
@@ -17,23 +18,25 @@ import matplotlib
 matplotlib.use("Agg")  # save the plots as pictures, don't open windows
 import matplotlib.pyplot as plt
 
-from timetable import load_instance
-from hill_climbing import hill_climbing
-# from genetic_algorithm import genetic_algorithm
-# from memetic_algorithm import memetic_algorithm
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the project folder
+sys.path.insert(0, ROOT)  # so "from src.xxx import" works
+
+from src.data_loader import load_instance
+from src.hill_climbing import hill_climbing
+from src.genetic_algorithm import genetic_algorithm
+from src.memetic_algorithm import memetic_algorithm
 
 TIME_LIMIT = 10  # seconds for each run
 SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  # one run per seed
 DATASETS = ["small", "medium"]  # the files data/small_faculty.json and data/medium_faculty.json
 
-# the algorithms to test (remove the # when GA and MA are ready)
+# the algorithms to test
 ALGORITHMS = {
     "hill_climbing": hill_climbing,
-    # "genetic_algorithm": genetic_algorithm,
-    # "memetic_algorithm": memetic_algorithm,
+    "genetic_algorithm": genetic_algorithm,
+    "memetic_algorithm": memetic_algorithm,
 }
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the project folder
 RESULTS = os.path.join(ROOT, "results")
 
 
@@ -53,17 +56,14 @@ def run_once(algorithm, inst, seed):
     return time_ms, memory_mb, stats
 
 
-def save_plot(histories, inst, name, dataset):
-    """Draw the penalty of every run (one point every 1000 tries) and save it."""
+def save_plot(histories, name, dataset):
+    """Draw the best penalty of every run and save it."""
     plt.figure(figsize=(8, 5))
     for i in range(len(histories)):
-        tries = [k * 1000 for k in range(len(histories[i]))]
-        plt.plot(tries, histories[i], linewidth=1, label="seed " + str(SEEDS[i]))
-    # under this line the timetable has no hard problems
-    plt.axhline(inst["W"], color="red", linestyle="--", label="no hard problems below this line")
+        plt.plot(histories[i], linewidth=1, label="seed " + str(SEEDS[i]))
     plt.yscale("symlog")  # like a log scale, but 0 still fits
     plt.ylim(bottom=0)  # a penalty is never below 0
-    plt.xlabel("Number of tries")
+    plt.xlabel("Step (hill climbing: 1000 tries, GA and MA: 1 generation)")
     plt.ylabel("Penalty")
     plt.title(name + " on the " + dataset + " dataset")
     plt.legend(fontsize=6)
@@ -117,7 +117,7 @@ def main():
                                 "hard", "soft", "clash_free_time_s", "success"])
                 writer.writerows(runs)
 
-            save_plot(histories, inst, name, dataset)
+            save_plot(histories, name, dataset)
 
             # the averages over all runs
             if len(clash_free_times) > 0:

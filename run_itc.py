@@ -1,8 +1,5 @@
-import time
-
 from src.data_loader import load_instance
 from src.genetic_algorithm import genetic_algorithm
-from src.fitness import penalty
 
 
 # ITC-2007 datasets
@@ -15,7 +12,7 @@ datasets = [
 
 # GA settings
 POPULATION_SIZE = 30
-GENERATIONS = 50
+TIME_LIMIT = 30  # seconds for each dataset
 
 
 for name in datasets:
@@ -32,28 +29,23 @@ for name in datasets:
     print(f"Events: {len(inst['events'])}")
     print(f"Rooms: {len(inst['rooms'])}")
 
-    # Start timer
-    start = time.perf_counter()
-
     # Run Genetic Algorithm
-    best = genetic_algorithm(
+    tt, stats = genetic_algorithm(
         inst,
-        population_size=POPULATION_SIZE,
-        generations=GENERATIONS,
-        seed=42
+        time_limit=TIME_LIMIT,
+        seed=42,
+        population_size=POPULATION_SIZE
     )
-
-    # End timer
-    elapsed = time.perf_counter() - start
 
     # Display results
     print("\nResults:")
-    print(f"Hard violations: {best.hard}")
-    print(f"Soft violations: {best.soft}")
-    print(f"Total GA penalty: {penalty(best.hard, best.soft)}")
-    print(f"Execution time: {elapsed:.2f} seconds")
+    print(f"Hard violations: {stats['hard']}")
+    print(f"Soft violations: {stats['soft']}")
+    print(f"Total GA penalty: {stats['penalty']}")
+    print(f"Generations: {stats['generations']}")
+    print(f"Execution time: {stats['time']:.2f} seconds")
 
-    if best.hard == 0:
+    if stats["hard"] == 0:
         print("Status: Feasible timetable")
     else:
         print("Status: Infeasible timetable")

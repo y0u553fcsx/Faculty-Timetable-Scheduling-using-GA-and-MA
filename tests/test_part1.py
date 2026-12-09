@@ -340,23 +340,24 @@ def test_select_elites():
 
 def test_genetic_algorithm():
 
-    best = genetic_algorithm(
+    tt, stats = genetic_algorithm(
         SMALL,
-        population_size=10,
-        generations=5,
-        seed=42
+        time_limit=1,
+        seed=42,
+        population_size=10
     )
 
-    assert isinstance(best, Individual)
+    assert len(tt) == len(SMALL["events"])
 
-    assert len(best.tt) == len(SMALL["events"])
+    assert stats["hard"] >= 0
+    assert stats["soft"] >= 0
 
-    assert best.hard >= 0
-    assert best.soft >= 0
+    # the stats must match the returned timetable
+    assert evaluate(SMALL, tt) == (stats["hard"], stats["soft"])
 
-    assert best.penalty == penalty(
-        best.hard,
-        best.soft
+    assert stats["penalty"] == penalty(
+        stats["hard"],
+        stats["soft"]
     )
 
 

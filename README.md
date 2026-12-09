@@ -10,16 +10,20 @@ the team (no ready-made evolutionary libraries).
 
 ```
 src/
-  timetable.py          problem model: classes, rooms, slots, penalty
+  data_loader.py        loads a dataset (our JSON files or ITC-2007) into one format
+  fitness.py            counts hard and soft problems, penalty = 100 * hard + soft
   genetic_algorithm.py  GA
-  memetic_algorithm.py  MA (GA + local search)
+  memetic_algorithm.py  MA (GA + local search on the best child of every generation)
   hill_climbing.py      hill climbing (local search inside the MA and on its own)
   experiments.py        batch runs, statistics and plots
   app.py                Streamlit GUI (run, view timetable, compare runs)
 data/
   small_faculty.json    small test instance
   medium_faculty.json   medium test instance
+  large_faculty.json    large test instance
   itc2007/              ITC-2007 Track 3 benchmark files
+tests/                  python -m pytest tests
+run_itc.py              runs the GA on the ITC-2007 files
 requirements.txt
 ```
 
@@ -36,12 +40,12 @@ When the terminal says `You can now view your Streamlit app`, open http://localh
 in your browser. Keep the terminal open while you use the app (Ctrl+C stops it).
 The first time, Streamlit asks for an email in the terminal: just press Enter.
 
-Pick a dataset (`data/*.json`), an algorithm, a time limit
+Pick a dataset (`data/*.json` or `data/itc2007/*.xml`), an algorithm, a time limit
 and a seed, then press Run. Every run is added to the comparison table, and the timetable
 and the runs can be downloaded as CSV.
 
-To add an algorithm to the GUI, remove the `#` in front of it in `ALGORITHMS` (`src/app.py`).
-It must work like `hill_climbing(inst, time_limit, on_progress, seed) -> (timetable, stats)`.
+All three algorithms work the same way: `algorithm(inst, time_limit, on_progress, seed)`
+returns `(timetable, stats)`, so the GUI and the experiments can run any of them.
 
 To run the experiments (takes a few minutes, results are saved in `results/`):
 
@@ -49,13 +53,20 @@ To run the experiments (takes a few minutes, results are saved in `results/`):
 python src/experiments.py
 ```
 
+To run the GA on the ITC-2007 files, or the tests (`pip install pytest` first):
+
+```powershell
+python run_itc.py
+python -m pytest tests
+```
+
 ## Team
 
 | Member | Owns |
 |---|---|
-| Youssef Hassan | `timetable.py`, `memetic_algorithm.py`, `hill_climbing.py` |
+| Youssef Hassan | `memetic_algorithm.py`, `hill_climbing.py` |
 | Zeina Alaaeldin | `genetic_algorithm.py`: main GA loop, tournament selection, uniform crossover, elitism |
-| Zainab Sabit | `genetic_algorithm.py`: random initial population, mutation, GA parameter tuning; datasets in `data/`, ITC-2007 parser |
+| Zainab Sabit | `genetic_algorithm.py`: random initial population, mutation, GA parameter tuning; datasets in `data/`, `data_loader.py`, `fitness.py`, ITC-2007 parser |
 | Lian Mohammed | `experiments.py` |
 | Mohammed Ashraf | `app.py` |
 

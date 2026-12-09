@@ -1,4 +1,5 @@
 import random
+import time
 from src.fitness import evaluate, penalty
 
 
@@ -175,22 +176,23 @@ def select_elites(population, count):
 
 def genetic_algorithm(
     inst,
+    time_limit=60,
+    on_progress=None,
+    seed=None,
     population_size=50,
-    generations=100,
     elite_size=2,
     tournament_size=3,
     crossover_rate=0.8,
-    mutation_rate=None,
-    seed=None
+    mutation_rate=None
 ):
-    """Run the Genetic Algorithm and return the best individual."""
+    """Run the Genetic Algorithm until penalty is 0 or the time runs out.
+
+    Returns (best timetable, stats), the same as hill_climbing.
+    """
 
     # Validate parameters.
     if population_size <= 0:
         raise ValueError("Population size must be greater than zero.")
-
-    if generations < 0:
-        raise ValueError("Generations cannot be negative.")
 
     if not 0 <= elite_size <= population_size:
         raise ValueError("Invalid elite size.")
@@ -206,6 +208,7 @@ def genetic_algorithm(
 
     # Create a random number generator.
     rng = random.Random(seed)
+    start = time.time()
 
     # Generate the initial population.
     timetables = generate_initial_population(
@@ -223,13 +226,12 @@ def genetic_algorithm(
 
     # Keep track of the best solution.
     best = min(population, key=lambda ind: ind.penalty)
+    generation = 0
+    clash_free_time = None
+    history = [best.penalty]  # best penalty after every generation, for the plot
 
-    # Repeat the algorithm for the required generations.
-    for generation in range(generations):
-
-        # Stop if a perfect timetable is found.
-        if best.penalty == 0:
-            break
+    # Repeat until a perfect timetable is found or the time runs out.
+    while best.penalty > 0 and time.time() - start < time_limit:
 
         # Keep the best individuals.
         new_population = select_elites(
@@ -291,18 +293,27 @@ def genetic_algorithm(
         if current_best.penalty < best.penalty:
             best = current_best
 
-        # Display progress.
-        print(
-            f"Generation {generation + 1}: "
-            f"Hard = {best.hard}, "
-            f"Soft = {best.soft}, "
-            f"Penalty = {best.penalty}"
-        )
+        generation += 1
+        history.append(best.penalty)
 
-    return best
+        if best.hard == 0 and clash_free_time is None:
+            clash_free_time = time.time() - start
+        if on_progress is not None:
+            on_progress(generation, best.penalty)
+
+    stats = {
+        "penalty": best.penalty,
+        "hard": best.hard,
+        "soft": best.soft,
+        "generations": generation,
+        "time": time.time() - start,
+        "clash_free_time": clash_free_time,
+        "history": history,
+    }
+    return best.tt, stats
 
 
-# RUN THE ALGORITHM DIRECTLY
+# RUN THE ALGORITHM DIRECTLY (from the project folder: python -m src.genetic_algorithm)
 
 if __name__ == "__main__":
 
@@ -310,16 +321,11 @@ if __name__ == "__main__":
 
     inst = load_instance("data/small_faculty.json")
 
-    best = genetic_algorithm(
-        inst,
-        population_size=50,
-        generations=100,
-        seed=42
-    )
+    tt, stats = genetic_algorithm(inst, time_limit=10, seed=42)
 
-    print("\nBest timetable:")
-    print(best.tt)
+    print("Best timetable:")
+    print(tt)
 
-    print("Hard violations:", best.hard)
-    print("Soft violations:", best.soft)
-    print("Total penalty:", best.penalty)
+    print("Hard violations:", stats["hard"])
+    print("Soft violations:", stats["soft"])
+    print("Total penalty:", stats["penalty"])
