@@ -1,13 +1,20 @@
+"""Experiments: run every algorithm 10 times on every dataset and save the results.
+
+Everything is saved in the results folder:
+<algorithm>_<dataset>_runs.csv         one line for each run
+convergence_<algorithm>_<dataset>.png  how the penalty goes down
+summary.csv                            the averages, one line per algorithm and dataset
+"""
+
 import csv
 import os
 import platform
 import statistics
-import sys
 import time
 import tracemalloc
 
 import matplotlib
-matplotlib.use("Agg")
+matplotlib.use("Agg")  # save the plots as pictures, don't open windows
 import matplotlib.pyplot as plt
 
 from timetable import load_instance
@@ -15,195 +22,136 @@ from hill_climbing import hill_climbing
 # from genetic_algorithm import genetic_algorithm
 # from memetic_algorithm import memetic_algorithm
 
+TIME_LIMIT = 10  # seconds for each run
+SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  # one run per seed
+DATASETS = ["small", "medium"]  # the files data/small_faculty.json and data/medium_faculty.json
 
-SRC_FOLDER = os.path.dirname(os.path.abspath(__file__))
-ROOT_FOLDER = os.path.dirname(SRC_FOLDER)
-RESULTS_FOLDER = os.path.join(ROOT_FOLDER, "results")
-
-DATASETS = {
-    "small": os.path.join(ROOT_FOLDER, "data", "small_faculty.json"),
-    "medium": os.path.join(ROOT_FOLDER, "data", "medium_faculty.json"),
-}
-SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-TIME_LIMIT = 10
-TRIES_PER_POINT = 1000
-
-os.makedirs(RESULTS_FOLDER, exist_ok=True)
-
-
-def run_hill_climbing(inst, seed):
-    return hill_climbing(inst, time_limit=TIME_LIMIT, seed=seed)
-
-
-# def run_ga(inst, seed):
-#     return genetic_algorithm(inst, time_limit=TIME_LIMIT, seed=seed)
-
-
-# def run_ma(inst, seed):
-#     return memetic_algorithm(inst, time_limit=TIME_LIMIT, seed=seed)
-
-
+# the algorithms to test (remove the # when GA and MA are ready)
 ALGORITHMS = {
-    "hill_climbing": run_hill_climbing,
-    # "genetic_algorithm": run_ga,
-    # "memetic_algorithm": run_ma,
+    "hill_climbing": hill_climbing,
+    # "genetic_algorithm": genetic_algorithm,
+    # "memetic_algorithm": memetic_algorithm,
 }
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the project folder
+RESULTS = os.path.join(ROOT, "results")
 
-def run_one_experiment(run_function, inst, seed):
-    start = time.perf_counter()
-    timetable, stats = run_function(inst, seed)
-    time_ms = (time.perf_counter() - start) * 1000
 
+def run_once(algorithm, inst, seed):
+    """Run an algorithm one time. Returns (time in ms, memory in MB, stats)."""
+    start = time.time()
+    timetable, stats = algorithm(inst, time_limit=TIME_LIMIT, seed=seed)
+    time_ms = (time.time() - start) * 1000
+
+    # run it again with the same seed to measure the memory
+    # (measuring memory makes the code slower, so we don't time this run)
     tracemalloc.start()
-    run_function(inst, seed)
-    current, peak = tracemalloc.get_traced_memory()
+    algorithm(inst, time_limit=TIME_LIMIT, seed=seed)
+    memory_mb = tracemalloc.get_traced_memory()[1] / 1024 / 1024  # [1] is the highest memory used
     tracemalloc.stop()
 
-    return {
-        "seed": seed,
-        "time_ms": time_ms,
-        "memory_mb": peak / 1024 / 1024,
-        "final_penalty": stats["penalty"],
-        "hard": stats["hard"],
-        "soft": stats["soft"],
-        "clash_free_time": stats["clash_free_time"],
-        "success": stats["hard"] == 0,
-        "history": stats["history"],
-    }
+    return time_ms, memory_mb, stats
 
 
-def average(numbers):
-    if len(numbers) == 0:
-        return None
-    return statistics.mean(numbers)
-
-
-def spread(numbers):
-    if len(numbers) < 2:
-        return 0.0
-    return statistics.stdev(numbers)
-
-
-def round_or_none(value, digits):
-    if value is None:
-        return None
-    return round(value, digits)
-
-
-def save_runs(results, algo_name, dataset_name):
-    filename = os.path.join(RESULTS_FOLDER, algo_name + "_" + dataset_name + "_runs.csv")
-    with open(filename, "w", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerow(["seed", "time_ms", "memory_mb", "final_penalty", "hard", "soft", "clash_free_time_s", "success"])
-        for r in results:
-            writer.writerow([
-                r["seed"],
-                round(r["time_ms"], 1),
-                round(r["memory_mb"], 3),
-                r["final_penalty"],
-                r["hard"],
-                r["soft"],
-                round_or_none(r["clash_free_time"], 4),
-                r["success"],
-            ])
-
-
-def plot_convergence(results, inst, algo_name, dataset_name):
+def save_plot(histories, inst, name, dataset):
+    """Draw the penalty of every run (one point every 1000 tries) and save it."""
     plt.figure(figsize=(8, 5))
-    for r in results:
-        history = r["history"]
-        tries = [i * TRIES_PER_POINT for i in range(len(history))]
-        plt.plot(tries, history, alpha=0.6, linewidth=1, label="seed " + str(r["seed"]))
-    plt.axhline(inst["W"], color="red", linestyle="--", label="clash-free line (penalty = W)")
-    plt.yscale("symlog", linthresh=1)
-    plt.ylim(bottom=0)
+    for i in range(len(histories)):
+        tries = [k * 1000 for k in range(len(histories[i]))]
+        plt.plot(tries, histories[i], linewidth=1, label="seed " + str(SEEDS[i]))
+    # under this line the timetable has no hard problems
+    plt.axhline(inst["W"], color="red", linestyle="--", label="no hard problems below this line")
+    plt.yscale("symlog")  # like a log scale, but 0 still fits
+    plt.ylim(bottom=0)  # a penalty is never below 0
     plt.xlabel("Number of tries")
     plt.ylabel("Penalty")
-    plt.title(algo_name + " convergence on the " + dataset_name + " dataset (" + str(len(results)) + " runs)")
-    plt.legend(fontsize=6, ncol=2)
-    plt.tight_layout()
-    plt.savefig(os.path.join(RESULTS_FOLDER, "convergence_" + algo_name + "_" + dataset_name + ".png"), dpi=150)
+    plt.title(name + " on the " + dataset + " dataset")
+    plt.legend(fontsize=6)
+    plt.savefig(os.path.join(RESULTS, "convergence_" + name + "_" + dataset + ".png"), dpi=150, bbox_inches="tight")
     plt.close()
 
 
-def summarize(results, algo_name, dataset_name):
-    times = [r["time_ms"] for r in results]
-    memories = [r["memory_mb"] for r in results]
-    penalties = [r["final_penalty"] for r in results]
-    clash_free_times = [r["clash_free_time"] for r in results if r["clash_free_time"] is not None]
-    successes = [r for r in results if r["success"]]
-
-    return {
-        "algorithm": algo_name,
-        "dataset": dataset_name,
-        "mean_time_ms": average(times),
-        "std_time_ms": spread(times),
-        "mean_memory_mb": average(memories),
-        "success_rate_percent": 100 * len(successes) / len(results),
-        "mean_final_penalty": average(penalties),
-        "std_final_penalty": spread(penalties),
-        "best_final_penalty": min(penalties),
-        "mean_clash_free_time_s": average(clash_free_times),
-        "runs_clash_free": len(clash_free_times),
-    }
-
-
-def print_summary(s, runs):
-    print(s["algorithm"], "on", s["dataset"], "(" + str(runs) + " runs)")
-    print("  Time (ms):", round(s["mean_time_ms"], 1), "+/-", round(s["std_time_ms"], 1))
-    print("  Memory (MB):", round(s["mean_memory_mb"], 3))
-    print("  Final penalty:", round(s["mean_final_penalty"], 1), "+/-", round(s["std_final_penalty"], 1),
-          "(best", str(s["best_final_penalty"]) + ")")
-    if s["mean_clash_free_time_s"] is None:
-        print("  Clash-free time (s): never reached")
-    else:
-        print("  Clash-free time (s):", round(s["mean_clash_free_time_s"], 3),
-              "(reached in", s["runs_clash_free"], "of", runs, "runs)")
-    print("  Success rate (%):", s["success_rate_percent"])
-    print()
-
-
-def save_summary(summaries):
-    filename = os.path.join(RESULTS_FOLDER, "summary.csv")
-    with open(filename, "w", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerow(list(summaries[0].keys()))
-        for s in summaries:
-            writer.writerow([round_or_none(v, 4) if isinstance(v, float) else v for v in s.values()])
-
-
-def print_environment():
-    print("Python:", sys.version.split()[0])
-    print("OS:", platform.platform())
-    print("CPU:", platform.processor())
-    print("matplotlib:", matplotlib.__version__)
-    print("Time limit per run:", TIME_LIMIT, "seconds")
-    print()
-
-
 def main():
-    print_environment()
-    summaries = []
+    os.makedirs(RESULTS, exist_ok=True)
+    print("Python", platform.python_version(), "on", platform.platform())
+    print("Time limit:", TIME_LIMIT, "seconds per run")
+    summary = []  # one line per algorithm and dataset
 
-    for dataset_name, path in DATASETS.items():
-        inst = load_instance(path)
+    for dataset in DATASETS:
+        inst = load_instance(os.path.join(ROOT, "data", dataset + "_faculty.json"))
 
-        for algo_name, run_function in ALGORITHMS.items():
-            results = []
+        for name in ALGORITHMS:
+            algorithm = ALGORITHMS[name]
+            runs = []  # one line per run, for the runs CSV
+            times = []
+            memories = []
+            penalties = []
+            clash_free_times = []  # only the runs that got to 0 hard problems
+            successes = 0
+            histories = []
+
+            # run the algorithm once for every seed
             for seed in SEEDS:
-                print("running", algo_name, dataset_name, "seed", seed)
-                results.append(run_one_experiment(run_function, inst, seed))
+                print("Running", name, "on", dataset, "with seed", seed)
+                time_ms, memory_mb, stats = run_once(algorithm, inst, seed)
 
-            save_runs(results, algo_name, dataset_name)
-            plot_convergence(results, inst, algo_name, dataset_name)
-            summary = summarize(results, algo_name, dataset_name)
-            summaries.append(summary)
+                clash_free = stats["clash_free_time"]  # None if it never got there
+                if clash_free is not None:
+                    clash_free = round(clash_free, 3)
+                    clash_free_times.append(clash_free)
+                success = stats["hard"] == 0  # success = no hard problems at the end
+                if success:
+                    successes += 1
+
+                times.append(time_ms)
+                memories.append(memory_mb)
+                penalties.append(stats["penalty"])
+                histories.append(stats["history"])
+                runs.append([seed, round(time_ms, 1), round(memory_mb, 3), stats["penalty"],
+                            stats["hard"], stats["soft"], clash_free, success])
+
+            # save every run in a CSV file
+            with open(os.path.join(RESULTS, name + "_" + dataset + "_runs.csv"), "w", newline="") as f:
+                writer = csv.writer(f)
+                writer.writerow(["seed", "time_ms", "memory_mb", "final_penalty",
+                                "hard", "soft", "clash_free_time_s", "success"])
+                writer.writerows(runs)
+
+            save_plot(histories, inst, name, dataset)
+
+            # the averages over all runs
+            if len(clash_free_times) > 0:
+                mean_clash_free = round(statistics.mean(clash_free_times), 3)
+            else:
+                mean_clash_free = "never"
+            line = [name, dataset,
+                    round(statistics.mean(times), 1), round(statistics.stdev(times), 1),
+                    round(statistics.mean(memories), 3),
+                    100 * successes / len(SEEDS),
+                    round(statistics.mean(penalties), 1), round(statistics.stdev(penalties), 1),
+                    min(penalties),
+                    mean_clash_free, len(clash_free_times)]
+            summary.append(line)
+
             print()
-            print_summary(summary, len(results))
+            print(name, "on", dataset)
+            print("  Time (ms):", line[2], "+/-", line[3])
+            print("  Memory (MB):", line[4])
+            print("  Success rate (%):", line[5])
+            print("  Final penalty:", line[6], "+/-", line[7], "(best " + str(line[8]) + ")")
+            print("  Time to 0 hard problems (s):", line[9], "(in", line[10], "of", len(SEEDS), "runs)")
+            print()
 
-    save_summary(summaries)
-    print("Saved CSV files and plots in:", RESULTS_FOLDER)
+    # save the averages of everything in one CSV file
+    with open(os.path.join(RESULTS, "summary.csv"), "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["algorithm", "dataset", "mean_time_ms", "std_time_ms", "mean_memory_mb",
+                        "success_rate_percent", "mean_final_penalty", "std_final_penalty",
+                        "best_final_penalty", "mean_clash_free_time_s", "runs_clash_free"])
+        writer.writerows(summary)
+
+    print("Saved everything in:", RESULTS)
 
 
-main()
+if __name__ == "__main__":
+    main()
