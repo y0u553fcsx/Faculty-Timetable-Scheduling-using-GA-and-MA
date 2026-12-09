@@ -16,7 +16,9 @@ src/
   memetic_algorithm.py  MA (GA + local search)
   hill_climbing.py      hill climbing (local search inside the MA and on its own)
   experiments.py        batch runs, statistics and plots
-  gui.py                Tkinter GUI
+  gui.py                web GUI server (datasets, runs, timetable viewer, comparison)
+  web/                  GUI page (HTML, JS, CSS)
+tests/                  python -m unittest discover tests
 data/
   small_faculty.json    small test instance
   medium_faculty.json   medium test instance
@@ -32,6 +34,14 @@ python -m venv .venv
 pip install -r requirements.txt
 python src/main.py
 ```
+
+The GUI opens at http://127.0.0.1:8765 (`--port 8770`, `--no-browser`). It loads every
+`data/*.json` file and saves runs in `results/workspace.sqlite3` (git-ignored).
+
+To make an algorithm runnable in the GUI, set its `run` in `ALGORITHMS` (`src/gui.py`) to a
+function `run(inst, parameters) -> (timetable, stats)` and list its `parameters`
+as `{key: {label, min, max, default}}`. `stats` may include `history` and `metrics`.
+Hill climbing is already connected.
 
 ## Team
 

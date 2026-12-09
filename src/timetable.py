@@ -9,10 +9,13 @@ import random
 
 
 def load_instance(path):
-    """Load a dataset file and add some ready-made lists we need later."""
+    """Load a dataset file."""
     with open(path) as f:
-        inst = json.load(f)
+        return prepare(json.load(f))
 
+
+def prepare(inst):
+    """Add some ready-made lists we need later."""
     # every session of a course is one class
     inst["classes"] = []
     for course in inst["courses"]:
@@ -103,6 +106,34 @@ def penalty(timetable, inst):
 
     total = inst["W"] * hard + soft
     return total, hard, soft
+
+
+def class_issues(timetable, inst):
+    """List the hard problems of each class, for showing in the GUI."""
+    issues = [[] for _ in timetable]
+    users = {}  # (slot, kind, who) -> classes using it
+    for i in range(len(timetable)):
+        slot, room = timetable[i]
+        c = inst["classes"][i]
+        r = inst["rooms"][room]
+        day = slot // inst["slots_per_day"]
+        period = slot % inst["slots_per_day"]
+        keys = [(slot, "Lecturer", c["lecturer"]), (slot, "Room", room)]
+        for g in c["groups"]:
+            keys.append((slot, "Group", g))
+        for k in keys:
+            users.setdefault(k, []).append(i)
+        if sum(inst["group_size"][g] for g in c["groups"]) > r["capacity"]:
+            issues[i].append("Room too small")
+        if c["type"] != r["type"]:
+            issues[i].append("Wrong room type")
+        if [day, period] in inst["lecturer"][c["lecturer"]]["unavailable"]:
+            issues[i].append("Lecturer unavailable")
+    for (slot, kind, who), classes in users.items():
+        if len(classes) > 1:
+            for i in classes:
+                issues[i].append(kind + " clash")
+    return issues
 
 
 def random_move(timetable, inst):
