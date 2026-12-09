@@ -1,0 +1,2318 @@
+{
+    "name": "large_faculty",
+    "days": 5,
+    "slots_per_day": 8,
+    "rooms": [
+        {
+            "id": "R1",
+            "capacity": 100
+        },
+        {
+            "id": "R2",
+            "capacity": 40
+        },
+        {
+            "id": "R3",
+            "capacity": 60
+        },
+        {
+            "id": "R4",
+            "capacity": 100
+        },
+        {
+            "id": "R5",
+            "capacity": 30
+        },
+        {
+            "id": "R6",
+            "capacity": 30
+        },
+        {
+            "id": "R7",
+            "capacity": 100
+        },
+        {
+            "id": "R8",
+            "capacity": 60
+        },
+        {
+            "id": "R9",
+            "capacity": 40
+        },
+        {
+            "id": "R10",
+            "capacity": 40
+        },
+        {
+            "id": "R11",
+            "capacity": 100
+        },
+        {
+            "id": "R12",
+            "capacity": 100
+        },
+        {
+            "id": "R13",
+            "capacity": 100
+        },
+        {
+            "id": "R14",
+            "capacity": 40
+        }
+    ],
+    "courses": [
+        {
+            "id": "C1_1",
+            "teacher": "T1",
+            "groups": [
+                "G1"
+            ],
+            "students": 25,
+            "sessions": 2
+        },
+        {
+            "id": "C1_2",
+            "teacher": "T2",
+            "groups": [
+                "G1"
+            ],
+            "students": 40,
+            "sessions": 3
+        },
+        {
+            "id": "C1_3",
+            "teacher": "T3",
+            "groups": [
+                "G1"
+            ],
+            "students": 20,
+            "sessions": 1
+        },
+        {
+            "id": "C1_4",
+            "teacher": "T4",
+            "groups": [
+                "G1"
+            ],
+            "students": 25,
+            "sessions": 1
+        },
+        {
+            "id": "C1_5",
+            "teacher": "T5",
+            "groups": [
+                "G1"
+            ],
+            "students": 30,
+            "sessions": 1
+        },
+        {
+            "id": "C1_6",
+            "teacher": "T6",
+            "groups": [
+                "G1"
+            ],
+            "students": 30,
+            "sessions": 3
+        },
+        {
+            "id": "C1_7",
+            "teacher": "T7",
+            "groups": [
+                "G1"
+            ],
+            "students": 40,
+            "sessions": 3
+        },
+        {
+            "id": "C2_1",
+            "teacher": "T8",
+            "groups": [
+                "G2"
+            ],
+            "students": 35,
+            "sessions": 3
+        },
+        {
+            "id": "C2_2",
+            "teacher": "T9",
+            "groups": [
+                "G2"
+            ],
+            "students": 40,
+            "sessions": 3
+        },
+        {
+            "id": "C2_3",
+            "teacher": "T10",
+            "groups": [
+                "G2"
+            ],
+            "students": 25,
+            "sessions": 2
+        },
+        {
+            "id": "C2_4",
+            "teacher": "T11",
+            "groups": [
+                "G2"
+            ],
+            "students": 20,
+            "sessions": 1
+        },
+        {
+            "id": "C2_5",
+            "teacher": "T12",
+            "groups": [
+                "G2"
+            ],
+            "students": 25,
+            "sessions": 3
+        },
+        {
+            "id": "C2_6",
+            "teacher": "T13",
+            "groups": [
+                "G2"
+            ],
+            "students": 25,
+            "sessions": 2
+        },
+        {
+            "id": "C2_7",
+            "teacher": "T14",
+            "groups": [
+                "G2"
+            ],
+            "students": 35,
+            "sessions": 2
+        },
+        {
+            "id": "C3_1",
+            "teacher": "T15",
+            "groups": [
+                "G3"
+            ],
+            "students": 35,
+            "sessions": 3
+        },
+        {
+            "id": "C3_2",
+            "teacher": "T16",
+            "groups": [
+                "G3"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C3_3",
+            "teacher": "T17",
+            "groups": [
+                "G3"
+            ],
+            "students": 40,
+            "sessions": 3
+        },
+        {
+            "id": "C3_4",
+            "teacher": "T18",
+            "groups": [
+                "G3"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C3_5",
+            "teacher": "T19",
+            "groups": [
+                "G3"
+            ],
+            "students": 30,
+            "sessions": 1
+        },
+        {
+            "id": "C3_6",
+            "teacher": "T20",
+            "groups": [
+                "G3"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C3_7",
+            "teacher": "T21",
+            "groups": [
+                "G3"
+            ],
+            "students": 30,
+            "sessions": 1
+        },
+        {
+            "id": "C4_1",
+            "teacher": "T22",
+            "groups": [
+                "G4"
+            ],
+            "students": 25,
+            "sessions": 2
+        },
+        {
+            "id": "C4_2",
+            "teacher": "T23",
+            "groups": [
+                "G4"
+            ],
+            "students": 30,
+            "sessions": 1
+        },
+        {
+            "id": "C4_3",
+            "teacher": "T24",
+            "groups": [
+                "G4"
+            ],
+            "students": 20,
+            "sessions": 3
+        },
+        {
+            "id": "C4_4",
+            "teacher": "T25",
+            "groups": [
+                "G4"
+            ],
+            "students": 35,
+            "sessions": 1
+        },
+        {
+            "id": "C4_5",
+            "teacher": "T26",
+            "groups": [
+                "G4"
+            ],
+            "students": 30,
+            "sessions": 1
+        },
+        {
+            "id": "C4_6",
+            "teacher": "T27",
+            "groups": [
+                "G4"
+            ],
+            "students": 35,
+            "sessions": 2
+        },
+        {
+            "id": "C4_7",
+            "teacher": "T28",
+            "groups": [
+                "G4"
+            ],
+            "students": 20,
+            "sessions": 2
+        },
+        {
+            "id": "C5_1",
+            "teacher": "T29",
+            "groups": [
+                "G5"
+            ],
+            "students": 35,
+            "sessions": 3
+        },
+        {
+            "id": "C5_2",
+            "teacher": "T30",
+            "groups": [
+                "G5"
+            ],
+            "students": 20,
+            "sessions": 1
+        },
+        {
+            "id": "C5_3",
+            "teacher": "T31",
+            "groups": [
+                "G5"
+            ],
+            "students": 40,
+            "sessions": 1
+        },
+        {
+            "id": "C5_4",
+            "teacher": "T32",
+            "groups": [
+                "G5"
+            ],
+            "students": 35,
+            "sessions": 2
+        },
+        {
+            "id": "C5_5",
+            "teacher": "T33",
+            "groups": [
+                "G5"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C5_6",
+            "teacher": "T34",
+            "groups": [
+                "G5"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C5_7",
+            "teacher": "T35",
+            "groups": [
+                "G5"
+            ],
+            "students": 20,
+            "sessions": 2
+        },
+        {
+            "id": "C6_1",
+            "teacher": "T36",
+            "groups": [
+                "G6"
+            ],
+            "students": 20,
+            "sessions": 1
+        },
+        {
+            "id": "C6_2",
+            "teacher": "T37",
+            "groups": [
+                "G6"
+            ],
+            "students": 20,
+            "sessions": 1
+        },
+        {
+            "id": "C6_3",
+            "teacher": "T38",
+            "groups": [
+                "G6"
+            ],
+            "students": 25,
+            "sessions": 3
+        },
+        {
+            "id": "C6_4",
+            "teacher": "T39",
+            "groups": [
+                "G6"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C6_5",
+            "teacher": "T40",
+            "groups": [
+                "G6"
+            ],
+            "students": 25,
+            "sessions": 1
+        },
+        {
+            "id": "C6_6",
+            "teacher": "T1",
+            "groups": [
+                "G6"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C6_7",
+            "teacher": "T2",
+            "groups": [
+                "G6"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C7_1",
+            "teacher": "T3",
+            "groups": [
+                "G7"
+            ],
+            "students": 35,
+            "sessions": 3
+        },
+        {
+            "id": "C7_2",
+            "teacher": "T4",
+            "groups": [
+                "G7"
+            ],
+            "students": 35,
+            "sessions": 3
+        },
+        {
+            "id": "C7_3",
+            "teacher": "T5",
+            "groups": [
+                "G7"
+            ],
+            "students": 40,
+            "sessions": 1
+        },
+        {
+            "id": "C7_4",
+            "teacher": "T6",
+            "groups": [
+                "G7"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C7_5",
+            "teacher": "T7",
+            "groups": [
+                "G7"
+            ],
+            "students": 35,
+            "sessions": 2
+        },
+        {
+            "id": "C7_6",
+            "teacher": "T8",
+            "groups": [
+                "G7"
+            ],
+            "students": 30,
+            "sessions": 3
+        },
+        {
+            "id": "C7_7",
+            "teacher": "T9",
+            "groups": [
+                "G7"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C8_1",
+            "teacher": "T10",
+            "groups": [
+                "G8"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C8_2",
+            "teacher": "T11",
+            "groups": [
+                "G8"
+            ],
+            "students": 20,
+            "sessions": 3
+        },
+        {
+            "id": "C8_3",
+            "teacher": "T12",
+            "groups": [
+                "G8"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C8_4",
+            "teacher": "T13",
+            "groups": [
+                "G8"
+            ],
+            "students": 20,
+            "sessions": 3
+        },
+        {
+            "id": "C8_5",
+            "teacher": "T14",
+            "groups": [
+                "G8"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C8_6",
+            "teacher": "T15",
+            "groups": [
+                "G8"
+            ],
+            "students": 20,
+            "sessions": 2
+        },
+        {
+            "id": "C8_7",
+            "teacher": "T16",
+            "groups": [
+                "G8"
+            ],
+            "students": 35,
+            "sessions": 2
+        },
+        {
+            "id": "C9_1",
+            "teacher": "T17",
+            "groups": [
+                "G9"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C9_2",
+            "teacher": "T18",
+            "groups": [
+                "G9"
+            ],
+            "students": 35,
+            "sessions": 1
+        },
+        {
+            "id": "C9_3",
+            "teacher": "T19",
+            "groups": [
+                "G9"
+            ],
+            "students": 40,
+            "sessions": 1
+        },
+        {
+            "id": "C9_4",
+            "teacher": "T20",
+            "groups": [
+                "G9"
+            ],
+            "students": 20,
+            "sessions": 2
+        },
+        {
+            "id": "C9_5",
+            "teacher": "T21",
+            "groups": [
+                "G9"
+            ],
+            "students": 30,
+            "sessions": 3
+        },
+        {
+            "id": "C9_6",
+            "teacher": "T22",
+            "groups": [
+                "G9"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C9_7",
+            "teacher": "T23",
+            "groups": [
+                "G9"
+            ],
+            "students": 25,
+            "sessions": 2
+        },
+        {
+            "id": "C10_1",
+            "teacher": "T24",
+            "groups": [
+                "G10"
+            ],
+            "students": 25,
+            "sessions": 2
+        },
+        {
+            "id": "C10_2",
+            "teacher": "T25",
+            "groups": [
+                "G10"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C10_3",
+            "teacher": "T26",
+            "groups": [
+                "G10"
+            ],
+            "students": 30,
+            "sessions": 3
+        },
+        {
+            "id": "C10_4",
+            "teacher": "T27",
+            "groups": [
+                "G10"
+            ],
+            "students": 20,
+            "sessions": 1
+        },
+        {
+            "id": "C10_5",
+            "teacher": "T28",
+            "groups": [
+                "G10"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C10_6",
+            "teacher": "T29",
+            "groups": [
+                "G10"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C10_7",
+            "teacher": "T30",
+            "groups": [
+                "G10"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C11_1",
+            "teacher": "T31",
+            "groups": [
+                "G11"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C11_2",
+            "teacher": "T32",
+            "groups": [
+                "G11"
+            ],
+            "students": 35,
+            "sessions": 1
+        },
+        {
+            "id": "C11_3",
+            "teacher": "T33",
+            "groups": [
+                "G11"
+            ],
+            "students": 20,
+            "sessions": 2
+        },
+        {
+            "id": "C11_4",
+            "teacher": "T34",
+            "groups": [
+                "G11"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C11_5",
+            "teacher": "T35",
+            "groups": [
+                "G11"
+            ],
+            "students": 35,
+            "sessions": 2
+        },
+        {
+            "id": "C11_6",
+            "teacher": "T36",
+            "groups": [
+                "G11"
+            ],
+            "students": 20,
+            "sessions": 2
+        },
+        {
+            "id": "C11_7",
+            "teacher": "T37",
+            "groups": [
+                "G11"
+            ],
+            "students": 25,
+            "sessions": 3
+        },
+        {
+            "id": "C12_1",
+            "teacher": "T38",
+            "groups": [
+                "G12"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C12_2",
+            "teacher": "T39",
+            "groups": [
+                "G12"
+            ],
+            "students": 20,
+            "sessions": 1
+        },
+        {
+            "id": "C12_3",
+            "teacher": "T40",
+            "groups": [
+                "G12"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C12_4",
+            "teacher": "T1",
+            "groups": [
+                "G12"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C12_5",
+            "teacher": "T2",
+            "groups": [
+                "G12"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C12_6",
+            "teacher": "T3",
+            "groups": [
+                "G12"
+            ],
+            "students": 20,
+            "sessions": 2
+        },
+        {
+            "id": "C12_7",
+            "teacher": "T4",
+            "groups": [
+                "G12"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C13_1",
+            "teacher": "T5",
+            "groups": [
+                "G13"
+            ],
+            "students": 35,
+            "sessions": 2
+        },
+        {
+            "id": "C13_2",
+            "teacher": "T6",
+            "groups": [
+                "G13"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C13_3",
+            "teacher": "T7",
+            "groups": [
+                "G13"
+            ],
+            "students": 35,
+            "sessions": 2
+        },
+        {
+            "id": "C13_4",
+            "teacher": "T8",
+            "groups": [
+                "G13"
+            ],
+            "students": 35,
+            "sessions": 2
+        },
+        {
+            "id": "C13_5",
+            "teacher": "T9",
+            "groups": [
+                "G13"
+            ],
+            "students": 35,
+            "sessions": 3
+        },
+        {
+            "id": "C13_6",
+            "teacher": "T10",
+            "groups": [
+                "G13"
+            ],
+            "students": 20,
+            "sessions": 3
+        },
+        {
+            "id": "C13_7",
+            "teacher": "T11",
+            "groups": [
+                "G13"
+            ],
+            "students": 25,
+            "sessions": 2
+        },
+        {
+            "id": "C14_1",
+            "teacher": "T12",
+            "groups": [
+                "G14"
+            ],
+            "students": 20,
+            "sessions": 3
+        },
+        {
+            "id": "C14_2",
+            "teacher": "T13",
+            "groups": [
+                "G14"
+            ],
+            "students": 40,
+            "sessions": 3
+        },
+        {
+            "id": "C14_3",
+            "teacher": "T14",
+            "groups": [
+                "G14"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C14_4",
+            "teacher": "T15",
+            "groups": [
+                "G14"
+            ],
+            "students": 20,
+            "sessions": 3
+        },
+        {
+            "id": "C14_5",
+            "teacher": "T16",
+            "groups": [
+                "G14"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C14_6",
+            "teacher": "T17",
+            "groups": [
+                "G14"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C14_7",
+            "teacher": "T18",
+            "groups": [
+                "G14"
+            ],
+            "students": 25,
+            "sessions": 1
+        },
+        {
+            "id": "C15_1",
+            "teacher": "T19",
+            "groups": [
+                "G15"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C15_2",
+            "teacher": "T20",
+            "groups": [
+                "G15"
+            ],
+            "students": 20,
+            "sessions": 2
+        },
+        {
+            "id": "C15_3",
+            "teacher": "T21",
+            "groups": [
+                "G15"
+            ],
+            "students": 20,
+            "sessions": 1
+        },
+        {
+            "id": "C15_4",
+            "teacher": "T22",
+            "groups": [
+                "G15"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C15_5",
+            "teacher": "T23",
+            "groups": [
+                "G15"
+            ],
+            "students": 35,
+            "sessions": 1
+        },
+        {
+            "id": "C15_6",
+            "teacher": "T24",
+            "groups": [
+                "G15"
+            ],
+            "students": 20,
+            "sessions": 3
+        },
+        {
+            "id": "C15_7",
+            "teacher": "T25",
+            "groups": [
+                "G15"
+            ],
+            "students": 20,
+            "sessions": 2
+        },
+        {
+            "id": "C16_1",
+            "teacher": "T26",
+            "groups": [
+                "G16"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C16_2",
+            "teacher": "T27",
+            "groups": [
+                "G16"
+            ],
+            "students": 25,
+            "sessions": 1
+        },
+        {
+            "id": "C16_3",
+            "teacher": "T28",
+            "groups": [
+                "G16"
+            ],
+            "students": 40,
+            "sessions": 3
+        },
+        {
+            "id": "C16_4",
+            "teacher": "T29",
+            "groups": [
+                "G16"
+            ],
+            "students": 20,
+            "sessions": 1
+        },
+        {
+            "id": "C16_5",
+            "teacher": "T30",
+            "groups": [
+                "G16"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C16_6",
+            "teacher": "T31",
+            "groups": [
+                "G16"
+            ],
+            "students": 30,
+            "sessions": 3
+        },
+        {
+            "id": "C16_7",
+            "teacher": "T32",
+            "groups": [
+                "G16"
+            ],
+            "students": 20,
+            "sessions": 2
+        }
+    ],
+    "teacher_unavailable": {
+        "T1": [
+            7,
+            12,
+            14
+        ],
+        "T2": [
+            8,
+            15,
+            17
+        ],
+        "T3": [
+            3,
+            25,
+            36
+        ],
+        "T4": [
+            27,
+            33,
+            39
+        ],
+        "T5": [
+            0,
+            3,
+            8
+        ],
+        "T6": [
+            2,
+            4,
+            30
+        ],
+        "T7": [
+            4,
+            10,
+            20
+        ],
+        "T8": [
+            19,
+            24,
+            37
+        ],
+        "T9": [
+            7,
+            21,
+            27
+        ],
+        "T10": [
+            5,
+            24,
+            36
+        ],
+        "T11": [
+            29,
+            34,
+            38
+        ],
+        "T12": [
+            3,
+            23,
+            27
+        ],
+        "T13": [
+            1,
+            26,
+            29
+        ],
+        "T14": [
+            4,
+            17,
+            37
+        ],
+        "T15": [
+            1,
+            8,
+            20
+        ],
+        "T16": [
+            7,
+            29,
+            33
+        ],
+        "T17": [
+            20,
+            34,
+            36
+        ],
+        "T18": [
+            9,
+            15,
+            24
+        ],
+        "T19": [
+            6,
+            11,
+            24
+        ],
+        "T20": [
+            1,
+            7,
+            30
+        ],
+        "T21": [
+            2,
+            32,
+            36
+        ],
+        "T22": [
+            3,
+            6,
+            35
+        ],
+        "T23": [
+            4,
+            11,
+            15
+        ],
+        "T24": [
+            16,
+            25,
+            39
+        ],
+        "T25": [
+            5,
+            26,
+            35
+        ],
+        "T26": [
+            10,
+            26,
+            36
+        ],
+        "T27": [
+            9,
+            10,
+            25
+        ],
+        "T28": [
+            28,
+            30,
+            33
+        ],
+        "T29": [
+            9,
+            12,
+            17
+        ],
+        "T30": [
+            18,
+            26,
+            34
+        ],
+        "T31": [
+            1,
+            17,
+            19
+        ],
+        "T32": [
+            11,
+            23,
+            36
+        ],
+        "T33": [
+            9,
+            26,
+            30
+        ],
+        "T34": [
+            1,
+            35,
+            37
+        ],
+        "T35": [
+            2,
+            14,
+            29
+        ],
+        "T36": [
+            12,
+            15,
+            16
+        ],
+        "T37": [
+            2,
+            16,
+            39
+        ],
+        "T38": [
+            5,
+            11,
+            27
+        ],
+        "T39": [
+            2,
+            16,
+            18
+        ],
+        "T40": [
+            0,
+            1,
+            21
+        ]
+    },
+    "teacher_preferred": {
+        "T1": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T2": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+        ],
+        "T3": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+        ],
+        "T4": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+        ],
+        "T5": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T6": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+        ],
+        "T7": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T8": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T9": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+        ],
+        "T10": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T11": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+        ],
+        "T12": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+        ],
+        "T13": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T14": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T15": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T16": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+        ],
+        "T17": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T18": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T19": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T20": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T21": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T22": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T23": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T24": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+        ],
+        "T25": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T26": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T27": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+        ],
+        "T28": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T29": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T30": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T31": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T32": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T33": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T34": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+        ],
+        "T35": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+        ],
+        "T36": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+        ],
+        "T37": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T38": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T39": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "T40": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ]
+    },
+    "capacity_soft": false
+}

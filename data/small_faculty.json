@@ -1,44 +1,418 @@
 {
-  "name": "small_faculty",
-  "description": "Generated test instance: 26 classes, 4 rooms, 20 weekly slots.",
-  "days": ["Sun", "Mon", "Tue", "Wed", "Thu"],
-  "slots_per_day": 4,
-  "rooms": [
-    {"id": "H1", "capacity": 60, "type": "lecture"},
-    {"id": "R101", "capacity": 40, "type": "lecture"},
-    {"id": "R102", "capacity": 40, "type": "lecture"},
-    {"id": "LAB1", "capacity": 60, "type": "lab"}
-  ],
-  "lecturers": [
-    {"id": "L1", "name": "Dr. Lecturer 1", "unavailable": [[3, 3]], "preferred": [[1, 2], [3, 0], [4, 0]]},
-    {"id": "L2", "name": "Dr. Lecturer 2", "unavailable": [[3, 3]], "preferred": [[3, 0], [3, 1]]},
-    {"id": "L3", "name": "Dr. Lecturer 3", "unavailable": [[0, 0], [2, 0], [3, 2]], "preferred": [[1, 0], [1, 2], [2, 1], [4, 1]]},
-    {"id": "L4", "name": "Dr. Lecturer 4", "unavailable": [[0, 0]], "preferred": [[0, 1], [4, 2]]},
-    {"id": "L5", "name": "Dr. Lecturer 5", "unavailable": [[1, 2], [3, 1]], "preferred": [[0, 0], [2, 0], [3, 2], [4, 2]]},
-    {"id": "L6", "name": "Dr. Lecturer 6", "unavailable": [[3, 3], [4, 1]], "preferred": [[1, 3], [2, 3]]}
-  ],
-  "groups": [
-    {"id": "Y1A", "size": 30},
-    {"id": "Y2A", "size": 50},
-    {"id": "Y3A", "size": 25},
-    {"id": "Y4A", "size": 35}
-  ],
-  "courses": [
-    {"id": "C01", "name": "Software Engineering Lab (Y1A)", "type": "lab", "lecturer": "L4", "groups": ["Y1A"], "sessions": 1},
-    {"id": "C02", "name": "Calculus (Y1A)", "type": "lecture", "lecturer": "L1", "groups": ["Y1A"], "sessions": 2},
-    {"id": "C03", "name": "Artificial Intelligence Lab (Y1A)", "type": "lab", "lecturer": "L5", "groups": ["Y1A"], "sessions": 1},
-    {"id": "C04", "name": "Software Engineering (Y1A)", "type": "lecture", "lecturer": "L2", "groups": ["Y1A"], "sessions": 2},
-    {"id": "C05", "name": "Algorithms Lab (Y2A)", "type": "lab", "lecturer": "L6", "groups": ["Y2A"], "sessions": 1},
-    {"id": "C06", "name": "Data Structures Lab (Y2A)", "type": "lab", "lecturer": "L3", "groups": ["Y2A"], "sessions": 1},
-    {"id": "C07", "name": "Programming (Y2A)", "type": "lecture", "lecturer": "L4", "groups": ["Y2A"], "sessions": 2},
-    {"id": "C08", "name": "Machine Learning (Y2A)", "type": "lecture", "lecturer": "L5", "groups": ["Y2A"], "sessions": 2},
-    {"id": "C09", "name": "Security (Y3A)", "type": "lecture", "lecturer": "L3", "groups": ["Y3A"], "sessions": 2},
-    {"id": "C10", "name": "Artificial Intelligence (Y3A)", "type": "lecture", "lecturer": "L6", "groups": ["Y3A"], "sessions": 2},
-    {"id": "C11", "name": "Linear Algebra (Y3A)", "type": "lecture", "lecturer": "L2", "groups": ["Y3A"], "sessions": 2},
-    {"id": "C12", "name": "Discrete Maths Lab (Y3A)", "type": "lab", "lecturer": "L1", "groups": ["Y3A"], "sessions": 1},
-    {"id": "C13", "name": "Discrete Maths Lab (Y4A)", "type": "lab", "lecturer": "L4", "groups": ["Y4A"], "sessions": 1},
-    {"id": "C14", "name": "Discrete Maths (Y4A)", "type": "lecture", "lecturer": "L5", "groups": ["Y4A"], "sessions": 2},
-    {"id": "C15", "name": "Artificial Intelligence (Y4A)", "type": "lecture", "lecturer": "L1", "groups": ["Y4A"], "sessions": 2},
-    {"id": "C16", "name": "Software Engineering (Y4A)", "type": "lecture", "lecturer": "L6", "groups": ["Y4A"], "sessions": 2}
-  ]
+    "name": "small_faculty",
+    "days": 5,
+    "slots_per_day": 6,
+    "rooms": [
+        {
+            "id": "R1",
+            "capacity": 100
+        },
+        {
+            "id": "R2",
+            "capacity": 30
+        },
+        {
+            "id": "R3",
+            "capacity": 60
+        },
+        {
+            "id": "R4",
+            "capacity": 30
+        },
+        {
+            "id": "R5",
+            "capacity": 100
+        },
+        {
+            "id": "R6",
+            "capacity": 100
+        }
+    ],
+    "courses": [
+        {
+            "id": "C1_1",
+            "teacher": "T1",
+            "groups": [
+                "G1"
+            ],
+            "students": 35,
+            "sessions": 3
+        },
+        {
+            "id": "C1_2",
+            "teacher": "T2",
+            "groups": [
+                "G1"
+            ],
+            "students": 25,
+            "sessions": 1
+        },
+        {
+            "id": "C1_3",
+            "teacher": "T3",
+            "groups": [
+                "G1"
+            ],
+            "students": 35,
+            "sessions": 1
+        },
+        {
+            "id": "C1_4",
+            "teacher": "T4",
+            "groups": [
+                "G1"
+            ],
+            "students": 35,
+            "sessions": 3
+        },
+        {
+            "id": "C1_5",
+            "teacher": "T5",
+            "groups": [
+                "G1"
+            ],
+            "students": 40,
+            "sessions": 1
+        },
+        {
+            "id": "C2_1",
+            "teacher": "T6",
+            "groups": [
+                "G2"
+            ],
+            "students": 35,
+            "sessions": 2
+        },
+        {
+            "id": "C2_2",
+            "teacher": "T7",
+            "groups": [
+                "G2"
+            ],
+            "students": 25,
+            "sessions": 1
+        },
+        {
+            "id": "C2_3",
+            "teacher": "T8",
+            "groups": [
+                "G2"
+            ],
+            "students": 30,
+            "sessions": 1
+        },
+        {
+            "id": "C2_4",
+            "teacher": "T1",
+            "groups": [
+                "G2"
+            ],
+            "students": 20,
+            "sessions": 1
+        },
+        {
+            "id": "C2_5",
+            "teacher": "T2",
+            "groups": [
+                "G2"
+            ],
+            "students": 40,
+            "sessions": 1
+        },
+        {
+            "id": "C3_1",
+            "teacher": "T3",
+            "groups": [
+                "G3"
+            ],
+            "students": 35,
+            "sessions": 2
+        },
+        {
+            "id": "C3_2",
+            "teacher": "T4",
+            "groups": [
+                "G3"
+            ],
+            "students": 35,
+            "sessions": 1
+        },
+        {
+            "id": "C3_3",
+            "teacher": "T5",
+            "groups": [
+                "G3"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C3_4",
+            "teacher": "T6",
+            "groups": [
+                "G3"
+            ],
+            "students": 35,
+            "sessions": 3
+        },
+        {
+            "id": "C3_5",
+            "teacher": "T7",
+            "groups": [
+                "G3"
+            ],
+            "students": 40,
+            "sessions": 2
+        },
+        {
+            "id": "C4_1",
+            "teacher": "T8",
+            "groups": [
+                "G4"
+            ],
+            "students": 30,
+            "sessions": 2
+        },
+        {
+            "id": "C4_2",
+            "teacher": "T1",
+            "groups": [
+                "G4"
+            ],
+            "students": 25,
+            "sessions": 3
+        },
+        {
+            "id": "C4_3",
+            "teacher": "T2",
+            "groups": [
+                "G4"
+            ],
+            "students": 30,
+            "sessions": 1
+        },
+        {
+            "id": "C4_4",
+            "teacher": "T3",
+            "groups": [
+                "G4"
+            ],
+            "students": 35,
+            "sessions": 1
+        },
+        {
+            "id": "C4_5",
+            "teacher": "T4",
+            "groups": [
+                "G4"
+            ],
+            "students": 25,
+            "sessions": 2
+        }
+    ],
+    "teacher_unavailable": {
+        "T1": [
+            3,
+            10,
+            23
+        ],
+        "T2": [
+            21,
+            26,
+            29
+        ],
+        "T3": [
+            15,
+            18,
+            28
+        ],
+        "T4": [
+            1,
+            15,
+            27
+        ],
+        "T5": [
+            5,
+            11,
+            21
+        ],
+        "T6": [
+            14,
+            16,
+            21
+        ],
+        "T7": [
+            11,
+            12,
+            26
+        ],
+        "T8": [
+            1,
+            9,
+            22
+        ]
+    },
+    "teacher_preferred": {
+        "T1": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+        ],
+        "T2": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+        ],
+        "T3": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+        ],
+        "T4": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+        ],
+        "T5": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+        ],
+        "T6": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ],
+        "T7": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+        ],
+        "T8": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+        ]
+    },
+    "capacity_soft": false
 }
