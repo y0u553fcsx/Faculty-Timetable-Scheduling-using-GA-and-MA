@@ -10,15 +10,12 @@ the team (no ready-made evolutionary libraries).
 
 ```
 src/
-  main.py               entry point (starts the GUI)
   timetable.py          problem model: classes, rooms, slots, penalty
   genetic_algorithm.py  GA
   memetic_algorithm.py  MA (GA + local search)
   hill_climbing.py      hill climbing (local search inside the MA and on its own)
   experiments.py        batch runs, statistics and plots
-  gui.py                web GUI server (datasets, runs, timetable viewer, comparison)
-  web/                  GUI page (HTML, JS, CSS)
-tests/                  python -m unittest discover tests
+  app.py                Streamlit GUI (run, view timetable, compare runs)
 data/
   small_faculty.json    small test instance
   medium_faculty.json   medium test instance
@@ -32,16 +29,15 @@ requirements.txt
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python src/main.py
+streamlit run src/app.py
 ```
 
-The GUI opens at http://127.0.0.1:8765 (`--port 8770`, `--no-browser`). It loads every
-`data/*.json` file and saves runs in `results/workspace.sqlite3` (git-ignored).
+The GUI opens in your browser. Pick a dataset (`data/*.json`), an algorithm, a time limit
+and a seed, then press Run. Every run is added to the comparison table, and the timetable
+and the runs can be downloaded as CSV.
 
-To make an algorithm runnable in the GUI, set its `run` in `ALGORITHMS` (`src/gui.py`) to a
-function `run(inst, parameters) -> (timetable, stats)` and list its `parameters`
-as `{key: {label, min, max, default}}`. `stats` may include `history` and `metrics`.
-Hill climbing is already connected.
+To add an algorithm to the GUI, remove the `#` in front of it in `ALGORITHMS` (`src/app.py`).
+It must work like `hill_climbing(inst, time_limit, on_progress, seed) -> (timetable, stats)`.
 
 ## Team
 
@@ -51,7 +47,7 @@ Hill climbing is already connected.
 | Zeina Alaaeldin | `genetic_algorithm.py`: main GA loop, tournament selection, uniform crossover, elitism |
 | Zainab Sabit | `genetic_algorithm.py`: random initial population, mutation, GA parameter tuning; datasets in `data/`, ITC-2007 parser |
 | Lian Mohammed | `experiments.py` |
-| Mohammed Ashraf | `gui.py` |
+| Mohammed Ashraf | `app.py` |
 
 ## Team workflow
 
