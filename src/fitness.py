@@ -129,3 +129,4 @@ def total_penalty(inst, tt):
     hard, soft = evaluate(inst, tt)
 
     return penalty(hard, soft)
+
