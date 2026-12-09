@@ -12,6 +12,8 @@ import matplotlib.pyplot as plt
 
 from timetable import load_instance
 from hill_climbing import hill_climbing
+# from genetic_algorithm import genetic_algorithm
+# from memetic_algorithm import memetic_algorithm
 
 
 SRC_FOLDER = os.path.dirname(os.path.abspath(__file__))
@@ -33,8 +35,18 @@ def run_hill_climbing(inst, seed):
     return hill_climbing(inst, time_limit=TIME_LIMIT, seed=seed)
 
 
+# def run_ga(inst, seed):
+#     return genetic_algorithm(inst, time_limit=TIME_LIMIT, seed=seed)
+
+
+# def run_ma(inst, seed):
+#     return memetic_algorithm(inst, time_limit=TIME_LIMIT, seed=seed)
+
+
 ALGORITHMS = {
     "hill_climbing": run_hill_climbing,
+    # "genetic_algorithm": run_ga,
+    # "memetic_algorithm": run_ma,
 }
 
 
