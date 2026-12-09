@@ -25,19 +25,29 @@ requirements.txt
 
 ## Install and run
 
+Open PowerShell **in the project folder** (the folder with this README), then run:
+
 ```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run src/app.py
+python -m pip install -r requirements.txt
+python -m streamlit run src/app.py
 ```
 
-The GUI opens in your browser. Pick a dataset (`data/*.json`), an algorithm, a time limit
+When the terminal says `You can now view your Streamlit app`, open http://localhost:8501
+in your browser. Keep the terminal open while you use the app (Ctrl+C stops it).
+The first time, Streamlit asks for an email in the terminal: just press Enter.
+
+Pick a dataset (`data/*.json`), an algorithm, a time limit
 and a seed, then press Run. Every run is added to the comparison table, and the timetable
 and the runs can be downloaded as CSV.
 
 To add an algorithm to the GUI, remove the `#` in front of it in `ALGORITHMS` (`src/app.py`).
 It must work like `hill_climbing(inst, time_limit, on_progress, seed) -> (timetable, stats)`.
+
+To run the experiments (takes a few minutes, results are saved in `results/`):
+
+```powershell
+python src/experiments.py
+```
 
 ## Team
 
