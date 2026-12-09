@@ -5,9 +5,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 
-# ---------------------------------------------------------
 # NORMALIZE
-# ---------------------------------------------------------
 
 def normalize(raw):
     """Validate a raw instance and build the derived events list."""
@@ -132,9 +130,7 @@ def normalize(raw):
     return inst
 
 
-# ---------------------------------------------------------
 # SLOT CONVERSION
-# ---------------------------------------------------------
 
 def slot_to_day_time(inst, slot):
     """Convert a slot number into day and time indices."""
@@ -145,9 +141,7 @@ def slot_to_day_time(inst, slot):
     return day, time
 
 
-# ---------------------------------------------------------
 # ITC-2007 CTT PARSER
-# ---------------------------------------------------------
 
 _SECTIONS = {
     "COURSES:",
@@ -264,9 +258,7 @@ def parse_itc2007(path):
     }
 
 
-# ---------------------------------------------------------
 # ITC-2007 XML PARSER
-# ---------------------------------------------------------
 
 def parse_itc2007_xml(path):
     """
@@ -396,9 +388,7 @@ def parse_itc2007_xml(path):
     }
 
 
-# ---------------------------------------------------------
 # LOAD INSTANCE
-# ---------------------------------------------------------
 
 def load_instance(path):
     """
@@ -428,9 +418,7 @@ def load_instance(path):
     return normalize(raw)
 
 
-# ---------------------------------------------------------
 # SAVE RAW DATA
-# ---------------------------------------------------------
 
 def save_raw(raw, path):
 
@@ -439,9 +427,7 @@ def save_raw(raw, path):
         json.dump(raw, file, indent=4)
 
 
-# ---------------------------------------------------------
 # FACULTY DATASET GENERATOR
-# ---------------------------------------------------------
 
 def generate_faculty_dataset(
     name,
@@ -526,9 +512,7 @@ def generate_faculty_dataset(
     }
 
 
-# ---------------------------------------------------------
 # GENERATE ALL DATASETS
-# ---------------------------------------------------------
 
 def generate_all(folder="data"):
 
@@ -568,9 +552,7 @@ def generate_all(folder="data"):
         )
 
 
-# ---------------------------------------------------------
 # MAIN
-# ---------------------------------------------------------
 
 if __name__ == "__main__":
 
