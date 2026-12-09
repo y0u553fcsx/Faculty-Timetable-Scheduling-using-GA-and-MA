@@ -33,16 +33,16 @@ def run_hc(inst, p):
 # run(inst, parameters) -> (timetable, stats). run=None means not implemented yet.
 ALGORITHMS = {
     "GA": dict(name="Genetic Algorithm", owner="Zeina Alaaeldin · Zainab Sabit", run=None, parameters={},
-               steps=["Initialize population", "Evaluate penalties", "Select parents", "Crossover", "Mutate offspring", "Preserve elites", "Repeat generations"],
-               summary="Evolve a population of candidate timetables and preserve its strongest schedules."),
+            steps=["Initialize population", "Evaluate penalties", "Select parents", "Crossover", "Mutate offspring", "Preserve elites", "Repeat generations"],
+            summary="Evolve a population of candidate timetables and preserve its strongest schedules."),
     "MA": dict(name="Memetic Algorithm", owner="Youssef Hassan", run=None, parameters={},
-               steps=["Initialize population", "Select parents", "Crossover", "Mutate offspring", "Improve children locally", "Evaluate and repeat"],
-               summary="Combine evolutionary search with local improvements to selected offspring."),
+            steps=["Initialize population", "Select parents", "Crossover", "Mutate offspring", "Improve children locally", "Evaluate and repeat"],
+            summary="Combine evolutionary search with local improvements to selected offspring."),
     "HC": dict(name="Hill Climbing", owner="Youssef Hassan", run=run_hc,
-               parameters=dict(time_limit=dict(label="Time limit (s)", min=1, max=600, default=10),
+            parameters=dict(time_limit=dict(label="Time limit (s)", min=1, max=600, default=10),
                                seed=dict(label="Seed", min=0, max=1_000_000, default=1)),
-               steps=["Random timetable", "Score current solution", "Move slot, change room or swap slots", "Score candidate", "Accept equal or better", "Stop at zero or timeout"],
-               summary="Explore one timetable at a time, accepting moves that preserve or improve its penalty."),
+            steps=["Random timetable", "Score current solution", "Move slot, change room or swap slots", "Score candidate", "Accept equal or better", "Stop at zero or timeout"],
+            summary="Explore one timetable at a time, accepting moves that preserve or improve its penalty."),
 }
 ITC_PARSER = None  # ITC-2007 .ctt text -> dataset dict (Zainab)
 
@@ -83,7 +83,7 @@ def check(raw):
     except (KeyError, TypeError, AttributeError, IndexError, ValueError, ZeroDivisionError) as e:
         raise ValueError(f"Invalid dataset ({type(e).__name__}: {e}).")
     counts = dict(classes=len(inst["classes"]), rooms=len(inst["rooms"]), lecturers=len(inst["lecturers"]),
-                  groups=len(inst["groups"]), slots=inst["num_slots"])
+                groups=len(inst["groups"]), slots=inst["num_slots"])
     return obj, counts
 
 
@@ -126,10 +126,10 @@ def describe(timetable, inst):
         c, r = inst["classes"][i], inst["rooms"][room]
         seen[c["id"]] = seen.get(c["id"], 0) + 1
         rows.append({"class": f'{c["id"]}-{seen[c["id"]]}', "name": c["name"], "day": calendar[slot][0],
-                     "period": calendar[slot][1], "lecturer": inst["lecturer"][c["lecturer"]].get("name", c["lecturer"]),
-                     "group": ", ".join(c["groups"]), "room": r["id"], "type": c["type"], "room_type": r["type"],
-                     "students": sum(inst["group_size"][g] for g in c["groups"]), "capacity": r["capacity"],
-                     "issues": issues[i]})
+                    "period": calendar[slot][1], "lecturer": inst["lecturer"][c["lecturer"]].get("name", c["lecturer"]),
+                    "group": ", ".join(c["groups"]), "room": r["id"], "type": c["type"], "room_type": r["type"],
+                    "students": sum(inst["group_size"][g] for g in c["groups"]), "capacity": r["capacity"],
+                    "issues": issues[i]})
     return calendar, rows
 
 
@@ -156,11 +156,11 @@ def execute(p):
         total, hard, soft = penalty(timetable, inst)
         calendar, rows = describe(timetable, inst)
         record = dict(calendar=calendar, rows=rows, penalty=total, hard=hard, soft=soft, ms=ms,
-                      history=stats.get("history", []), metrics=stats.get("metrics", {}),
-                      parameters=params, timestamp=time.time())
+                    history=stats.get("history", []), metrics=stats.get("metrics", {}),
+                    parameters=params, timestamp=time.time())
         with connect() as c:
             c.execute("INSERT INTO runs(dataset,algorithm,body) VALUES(?,?,?)",
-                      (p["dataset"], p["algorithm"], json.dumps(record, allow_nan=False)))
+                    (p["dataset"], p["algorithm"], json.dumps(record, allow_nan=False)))
 
 
 class Handler(SimpleHTTPRequestHandler):

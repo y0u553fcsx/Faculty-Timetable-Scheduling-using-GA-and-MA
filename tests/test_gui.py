@@ -17,7 +17,7 @@ class GuiChecks(unittest.TestCase):
             self.assertEqual(len(s["datasets"]), 2)  # small and medium load
             small = next(d for d in s["datasets"] if d["name"] == "small_faculty.json")
             gui.execute(dict(algorithm="HC", dataset=small["id"], repeats=1,
-                             parameters=dict(time_limit=1, seed=1)))
+                            parameters=dict(time_limit=1, seed=1)))
             run = gui.state()["runs"][0]
             self.assertEqual(len(run["rows"]), small["counts"]["classes"])
             self.assertGreaterEqual(run["penalty"], 0)
