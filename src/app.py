@@ -115,7 +115,7 @@ st.subheader("Timetable")
 table = timetable_table(timetable, inst)
 st.dataframe(table, hide_index=True, width="stretch")
 st.download_button("Download timetable (CSV)", table.to_csv(index=False),
-                   file_name="timetable_" + algorithm.replace(" ", "_") + "_" + dataset.replace(".json", "") + ".csv")
+        file_name="timetable_" + algorithm.replace(" ", "_") + "_" + dataset.replace(".json", "") + ".csv")
 
 st.subheader("Penalty while running (one point every 1000 tries)")
 st.line_chart(stats["history"])
@@ -132,7 +132,7 @@ for r in st.session_state.runs:
 st.line_chart(pd.DataFrame(chart))
 
 st.download_button("Download all runs (CSV)", runs.drop(columns="History").to_csv(index=False),
-                   file_name="runs.csv")
+        file_name="runs.csv")
 if st.button("Clear runs"):
     st.session_state.clear()
     st.rerun()
