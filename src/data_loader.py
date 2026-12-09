@@ -1,14 +1,8 @@
-"""
-data_loader.py - OWNER: Zainab
-
-Loads faculty JSON datasets and ITC-2007 datasets
-into one common instance format.
-"""
-
 import json
 import os
 import random
 import sys
+import xml.etree.ElementTree as ET
 
 
 # ---------------------------------------------------------
@@ -48,22 +42,26 @@ def normalize(raw):
 
     inst["n_slots"] = inst["days"] * inst["slots_per_day"]
 
+    # Add min_days for compatibility with faculty datasets
+    for course in inst["courses"]:
+        course.setdefault("min_days", 0)
+
     # Convert availability lists into sets
     teacher_unavailable = {
-        t: set(v)
-        for t, v in inst.get("teacher_unavailable", {}).items()
+        teacher: set(slots)
+        for teacher, slots in inst.get("teacher_unavailable", {}).items()
     }
 
     course_unavailable = {
-        c: set(v)
-        for c, v in inst.get("course_unavailable", {}).items()
+        course: set(slots)
+        for course, slots in inst.get("course_unavailable", {}).items()
     }
 
     course_rooms = inst.get("course_rooms", {})
 
     teacher_preferred = {
-        t: set(v)
-        for t, v in inst.get("teacher_preferred", {}).items()
+        teacher: set(slots)
+        for teacher, slots in inst.get("teacher_preferred", {}).items()
     }
 
     capacity_soft = inst.get("capacity_soft", False)
@@ -109,8 +107,8 @@ def normalize(raw):
                 if room["capacity"] >= course["students"]
             ]
 
-        # If no room is large enough, keep all rooms.
-        # Fitness can then count the capacity violation.
+        # If no room is available, keep all rooms.
+        # Fitness can count capacity violations.
         if not allowed_rooms:
             allowed_rooms = list(range(len(inst["rooms"])))
 
@@ -161,7 +159,7 @@ _SECTIONS = {
 
 def parse_itc2007(path):
     """
-    Parse an ITC-2007 Track-3 .ctt file.
+    Parse a standard text-format ITC-2007 Track-3 CTT file.
 
     Supports:
     COURSES
@@ -202,6 +200,7 @@ def parse_itc2007(path):
 
                 sections[current_section].append(line.split())
 
+    # Read dimensions
     days = int(header["Days"])
     slots_per_day = int(header["Periods_per_day"])
 
@@ -222,6 +221,7 @@ def parse_itc2007(path):
         course_id = tokens[0]
         teacher = tokens[1]
         lectures = int(tokens[2])
+        min_days = int(tokens[3])
         students = int(tokens[4])
 
         courses.append({
@@ -229,7 +229,8 @@ def parse_itc2007(path):
             "teacher": teacher,
             "groups": groups_of.get(course_id, []),
             "students": students,
-            "sessions": lectures
+            "sessions": lectures,
+            "min_days": min_days
         })
 
     # Read rooms
@@ -269,52 +270,78 @@ def parse_itc2007(path):
 
 def parse_itc2007_xml(path):
     """
-    Parse an ITC-2007 instance in official XML format.
+    Parse an ITC-2007 instance in XML format.
 
-    Supports period constraints and room constraints.
+    Supports:
+    - Course information
+    - Curricula
+    - Room information
+    - Period constraints
+    - Room constraints
+    - Minimum working days
     """
-
-    import xml.etree.ElementTree as ET
 
     root = ET.parse(path).getroot()
 
     descriptor = root.find("descriptor")
 
-    days = int(descriptor.find("days").get("value"))
-    slots_per_day = int(
-        descriptor.find("periods_per_day").get("value")
-    )
+    if descriptor is None:
+        raise ValueError("XML instance is missing its descriptor.")
+
+    days_element = descriptor.find("days")
+    periods_element = descriptor.find("periods_per_day")
+
+    if days_element is None or periods_element is None:
+        raise ValueError("XML descriptor is missing scheduling dimensions.")
+
+    days = int(days_element.get("value"))
+    slots_per_day = int(periods_element.get("value"))
 
     # Map courses to curricula
     groups_of = {}
 
-    for curriculum in root.find("curricula"):
+    curricula = root.find("curricula")
 
-        for course in curriculum.findall("course"):
+    if curricula is not None:
 
-            course_id = course.get("ref")
+        for curriculum in curricula:
 
-            groups_of.setdefault(course_id, []).append(
-                curriculum.get("id")
-            )
+            for course in curriculum.findall("course"):
+
+                course_id = course.get("ref")
+
+                groups_of.setdefault(course_id, []).append(
+                    curriculum.get("id")
+                )
 
     # Read courses
     courses = []
 
-    for course in root.find("courses"):
+    courses_element = root.find("courses")
+
+    if courses_element is None:
+        raise ValueError("XML instance is missing its courses section.")
+
+    for course in courses_element:
 
         courses.append({
             "id": course.get("id"),
             "teacher": course.get("teacher"),
             "groups": groups_of.get(course.get("id"), []),
             "students": int(course.get("students")),
-            "sessions": int(course.get("lectures"))
+            "sessions": int(course.get("lectures")),
+            "min_days": int(course.get("min_days", 0))
         })
 
     # Read rooms
     rooms = []
 
-    for room in root.find("rooms"):
+    rooms_element = root.find("rooms")
+
+    if rooms_element is None:
+        raise ValueError("XML instance is missing its rooms section.")
+
+    for room in rooms_element:
 
         rooms.append({
             "id": room.get("id"),
@@ -375,10 +402,17 @@ def parse_itc2007_xml(path):
 
 def load_instance(path):
     """
-    Main entry point used by GA, MA, HC, experiments and GUI.
+    Load an instance and detect its actual file format.
+
+    XML content is detected even if the file extension is .ctt.
+    Standard text CTT and JSON files are also supported.
     """
 
-    if path.lower().endswith(".xml"):
+    with open(path, encoding="utf-8") as file:
+        first_content = file.read(512).lstrip()
+
+    # Detect XML by its actual content, not just its extension
+    if first_content.startswith("<?xml") or first_content.startswith("<instance"):
 
         raw = parse_itc2007_xml(path)
 
