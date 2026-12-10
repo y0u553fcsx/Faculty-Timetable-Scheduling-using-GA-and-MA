@@ -28,7 +28,7 @@ from src.memetic_algorithm import memetic_algorithm
 
 TIME_LIMIT = 10  # seconds for each run
 SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  # one run per seed
-DATASETS = ["small", "medium"]  # the files data/small_faculty.json and data/medium_faculty.json
+DATASETS = ["small", "medium", "large"]  # data/<name>_faculty.json (the brief needs at least 3 sizes)
 
 # the algorithms to test
 ALGORITHMS = {
@@ -129,7 +129,7 @@ def main():
                     round(statistics.mean(memories), 3),
                     100 * successes / len(SEEDS),
                     round(statistics.mean(penalties), 1), round(statistics.stdev(penalties), 1),
-                    min(penalties),
+                    min(penalties), statistics.median(penalties), max(penalties),
                     mean_clash_free, len(clash_free_times)]
             summary.append(line)
 
@@ -138,8 +138,8 @@ def main():
             print("  Time (ms):", line[2], "+/-", line[3])
             print("  Memory (MB):", line[4])
             print("  Success rate (%):", line[5])
-            print("  Final penalty:", line[6], "+/-", line[7], "(best " + str(line[8]) + ")")
-            print("  Time to 0 hard problems (s):", line[9], "(in", line[10], "of", len(SEEDS), "runs)")
+            print("  Final penalty:", line[6], "+/-", line[7], "(best " + str(line[8]) + ", median " + str(line[9]) + ", worst " + str(line[10]) + ")")
+            print("  Time to 0 hard problems (s):", line[11], "(in", line[12], "of", len(SEEDS), "runs)")
             print()
 
     # save the averages of everything in one CSV file
@@ -147,7 +147,8 @@ def main():
         writer = csv.writer(f)
         writer.writerow(["algorithm", "dataset", "mean_time_ms", "std_time_ms", "mean_memory_mb",
                         "success_rate_percent", "mean_final_penalty", "std_final_penalty",
-                        "best_final_penalty", "mean_clash_free_time_s", "runs_clash_free"])
+                        "best_final_penalty", "median_final_penalty", "worst_final_penalty",
+                        "mean_clash_free_time_s", "runs_clash_free"])
         writer.writerows(summary)
 
     print("Saved everything in:", RESULTS)

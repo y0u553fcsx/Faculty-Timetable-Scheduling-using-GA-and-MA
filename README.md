@@ -17,6 +17,7 @@ src/
   hill_climbing.py      hill climbing (local search inside the MA and on its own)
   experiments.py        batch runs, statistics and plots
   app.py                Streamlit GUI (run, view timetable, compare runs)
+  main.py               entry point: starts the GUI
 data/
   small_faculty.json    small test instance
   medium_faculty.json   medium test instance
@@ -33,8 +34,10 @@ Open PowerShell **in the project folder** (the folder with this README), then ru
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m streamlit run src/app.py
+python src/main.py
 ```
+
+(`python -m streamlit run src/app.py` does the same.)
 
 When the terminal says `You can now view your Streamlit app`, open http://localhost:8501
 in your browser. Keep the terminal open while you use the app (Ctrl+C stops it).
